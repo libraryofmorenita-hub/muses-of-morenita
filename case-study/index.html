@@ -79,10 +79,36 @@ body.cs-loaded { opacity: 1; }
   transition: background 0.2s;
 }
 .cs-nav-arrow:hover { background: var(--pure-white); }
+/* The neighbouring story's title, in a translucent tag beside its arrow. */
+.cs-nav-tag {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 220px;
+  padding: 7px 12px;
+  background: rgba(255,255,255,0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--black-mid);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity 0.2s, background 0.2s;
+}
+.cs-nav-prev .cs-nav-tag { left: calc(100% + 6px); }
+.cs-nav-next .cs-nav-tag { right: calc(100% + 6px); }
+.cs-nav-arrow:hover .cs-nav-tag, .cs-nav-arrow:focus-visible .cs-nav-tag { opacity: 1; background: rgba(255,255,255,0.94); }
+.cs-nav-tag:empty { display: none; }
 .cs-nav-prev { left: 16px; }
 .cs-nav-next { right: 16px; }
 @media (max-width: 640px) {
   .cs-nav-arrow { width: 34px; height: 34px; font-size: 16px; }
+  .cs-nav-tag { display: none; }
   .cs-nav-prev { left: 8px; }
   .cs-nav-next { right: 8px; }
 }
@@ -195,6 +221,64 @@ body.cs-round-tags .cs-tag { padding: 3px 10px; border-radius: 999px; }
   white-space: pre-line;
 }
 
+/* ── Story mode ──────────────────────────────────────────────────────
+   A project with a `story` array reads as one article: headings,
+   paragraphs and photos in order, in place of Problem / Process /
+   Outcome. Wide photos break out of the text column; portrait photos
+   sit beside the text on wide screens; a pair sits side by side. */
+.cs-story { font-family: var(--font-body); color: var(--black-mid); }
+.cs-story::after { content: ""; display: block; clear: both; }
+.cs-story p {
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.85;
+  margin: 0 0 22px;
+}
+.cs-story h2 {
+  clear: both;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--black);
+  margin: 56px 0 18px;
+  text-wrap: balance;
+}
+.cs-story h2:first-child { margin-top: 0; }
+.cs-figure { margin: 8px 0 32px; }
+.cs-figure img { display: block; width: 100%; height: auto; }
+.cs-figure figcaption {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--gray-mid);
+  margin-top: 10px;
+}
+.cs-figure.is-wide {
+  width: min(1040px, calc(100vw - 48px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.cs-figure.is-right, .cs-figure.is-left { width: 42%; margin-top: 6px; }
+.cs-figure.is-right { float: right; margin-left: 32px; }
+.cs-figure.is-left { float: left; margin-right: 32px; }
+.cs-figure.is-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cs-figure.is-pair img { aspect-ratio: 4 / 5; object-fit: cover; }
+.cs-story-sources { clear: both; margin-top: 56px; padding-top: 24px; border-top: 0.5px solid var(--gray-light); }
+.cs-story-sources h3 {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gray-mid); margin-bottom: 12px;
+}
+.cs-story-sources ul { list-style: none; display: grid; gap: 8px; }
+.cs-story-sources a { font-size: 13px; line-height: 1.5; color: var(--gray-dark); }
+@media (max-width: 640px) {
+  .cs-figure.is-right, .cs-figure.is-left { float: none; width: 100%; margin: 8px 0 28px; }
+  .cs-figure.is-wide { width: calc(100vw - 40px); }
+  .cs-figure.is-pair { gap: 8px; }
+  .cs-story h2 { font-size: 26px; margin-top: 44px; }
+}
+body.cs-story-mode .cs-section:not(#cs-story-wrap),
+body.cs-story-mode .cs-gallery { display: none !important; }
+
 /* A photo under a story section (section_images). */
 .cs-section-image {
   display: block;
@@ -285,8 +369,8 @@ body.cs-round-tags .cs-tag { padding: 3px 10px; border-radius: 999px; }
 <div id="cs-root">
   <a class="cs-back" href="../">&larr; Back to Morenita Technology</a>
   <div class="cs-position" id="cs-position"></div>
-  <a class="cs-nav-arrow cs-nav-prev" id="cs-nav-prev" href="#" aria-label="Previous project">&larr;</a>
-  <a class="cs-nav-arrow cs-nav-next" id="cs-nav-next" href="#" aria-label="Next project">&rarr;</a>
+  <a class="cs-nav-arrow cs-nav-prev" id="cs-nav-prev" href="#" aria-label="Previous story">&larr;<span class="cs-nav-tag" id="cs-nav-prev-tag"></span></a>
+  <a class="cs-nav-arrow cs-nav-next" id="cs-nav-next" href="#" aria-label="Next story">&rarr;<span class="cs-nav-tag" id="cs-nav-next-tag"></span></a>
 
   <div class="cs-hero" id="cs-hero">
     <div class="cs-scrim"></div>
@@ -299,6 +383,8 @@ body.cs-round-tags .cs-tag { padding: 3px 10px; border-radius: 999px; }
 
   <div class="cs-body">
     <div class="cs-tags" id="cs-tags"></div>
+
+    <div class="cs-section" id="cs-story-wrap" style="display:none;"><div class="cs-story" id="cs-story"></div></div>
 
     <div class="cs-section" id="cs-problem-wrap">
       <div class="cs-section-label">The Problem</div>
@@ -436,6 +522,69 @@ function toggleSection(wrapId, textId, value) {
   }
 }
 
+// Story mode: p.story is an array of blocks, rendered in order.
+//   {type:'h', text}  {type:'p', text}
+//   {type:'img', src, alt, caption?, layout:'wide'|'right'|'left'|'column'}
+//   {type:'pair', images:[{src, alt, caption?}, …]}
+//   {type:'sources', items:[{label, url}]}
+function renderStory(blocks) {
+  const wrap = document.getElementById('cs-story-wrap');
+  const root = document.getElementById('cs-story');
+  if (!Array.isArray(blocks) || !blocks.length) {
+    wrap.style.display = 'none';
+    document.body.classList.remove('cs-story-mode');
+    return;
+  }
+  document.body.classList.add('cs-story-mode');
+  wrap.style.display = '';
+  root.innerHTML = '';
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const image = (b) => {
+    const img = el('img');
+    img.src = resolveImageUrl(b.src);
+    img.alt = b.alt || '';
+    img.loading = 'lazy';
+    return img;
+  };
+  blocks.forEach((b) => {
+    if (b.type === 'h') root.appendChild(el('h2', null, b.text));
+    else if (b.type === 'p') root.appendChild(el('p', null, b.text));
+    else if (b.type === 'img') {
+      const fig = el('figure', 'cs-figure' + (b.layout && b.layout !== 'column' ? ' is-' + b.layout : ''));
+      fig.appendChild(image(b));
+      if (b.caption) fig.appendChild(el('figcaption', null, b.caption));
+      root.appendChild(fig);
+    } else if (b.type === 'pair') {
+      const fig = el('div', 'cs-figure is-pair');
+      (b.images || []).forEach((i) => {
+        const f = el('figure');
+        f.appendChild(image(i));
+        if (i.caption) f.appendChild(el('figcaption', null, i.caption));
+        fig.appendChild(f);
+      });
+      root.appendChild(fig);
+    } else if (b.type === 'sources') {
+      const box = el('div', 'cs-story-sources');
+      box.appendChild(el('h3', null, b.title || 'Sources'));
+      const ul = el('ul');
+      (b.items || []).forEach((i) => {
+        const li = el('li');
+        const a = el('a', null, i.label);
+        if (/^https?:\/\//.test(i.url || '')) { a.href = i.url; a.target = '_blank'; a.rel = 'noopener'; }
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      root.appendChild(box);
+    }
+  });
+}
+
 // Several hero photos: stack them under the scrim and crossfade every 6 s.
 // With reduced motion the first photo stays put.
 function startHeroRotation(hero, urls) {
@@ -525,6 +674,8 @@ function render(p) {
   });
   document.getElementById('cs-meta').style.display = hasMeta ? 'flex' : 'none';
 
+  renderStory(p.story);
+
   const galleryWrap = document.getElementById('cs-gallery');
   if (p.gallery_urls && p.gallery_urls.length) {
     galleryWrap.style.display = '';
@@ -554,7 +705,7 @@ function setupNav(p) {
   }
 
   if (!p.toggle_id) return;
-  sb.from('projects').select('id,category').eq('toggle_id', p.toggle_id).order('sort_order')
+  sb.from('projects').select('id,category,title').eq('toggle_id', p.toggle_id).order('sort_order')
     .then(({ data: siblings }) => {
       if (!siblings || siblings.length < 2) return;
       const idx = siblings.findIndex(s => s.id === p.id);
@@ -566,6 +717,14 @@ function setupNav(p) {
 
       const prevId = idx > 0 ? siblings[idx - 1].id : null;
       const nextId = idx < siblings.length - 1 ? siblings[idx + 1].id : null;
+
+      const label = (s) => s ? s.title : '';
+      const prevTitle = idx > 0 ? label(siblings[idx - 1]) : '';
+      const nextTitle = idx < siblings.length - 1 ? label(siblings[idx + 1]) : '';
+      document.getElementById('cs-nav-prev-tag').textContent = prevTitle;
+      document.getElementById('cs-nav-next-tag').textContent = nextTitle;
+      if (prevTitle) prevBtn.setAttribute('aria-label', 'Previous story: ' + prevTitle);
+      if (nextTitle) nextBtn.setAttribute('aria-label', 'Next story: ' + nextTitle);
 
       if (prevId) {
         prevBtn.style.display = 'flex';

@@ -135,6 +135,7 @@ alter table projects add column if not exists credits       text;
 alter table projects add column if not exists gallery_urls  text[] default '{}';
 alter table projects add column if not exists hero_urls     text[] not null default '{}';
 alter table projects add column if not exists section_images jsonb not null default '{}'::jsonb;
+alter table projects add column if not exists story          jsonb not null default '[]'::jsonb;
 
 
 -- ═══════════════════════════════════════════════════════
