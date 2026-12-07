@@ -305,22 +305,29 @@ body.cs-round-tags .cs-tag { padding: 4px 11px; border-radius: 999px; }
 .cs-story td { font-weight: 300; border-bottom: 0.5px solid var(--gray-light); padding: 10px 12px 10px 0; vertical-align: top; }
 .cs-story td.num, .cs-story th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cs-story tr.total td { font-weight: 500; border-bottom: 0; border-top: 1px solid var(--black); }
-.cs-figure { margin: 8px 0 32px; }
+/* Story photos sit in the reading column, one after another, the way a
+   magazine runs them: no text wrapping, one steady rhythm above and below.
+   "wide" breaks out past the column; every other layout centers in it, and
+   tall pieces (sketches, handwritten pages) are capped so they stay in view. */
+.cs-figure { clear: both; margin: 40px 0 44px; }
 .cs-figure img { display: block; width: 100%; height: auto; }
 .cs-figure figcaption {
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--gray-mid);
-  margin-top: 10px;
+  margin-top: 12px;
+  max-width: 62ch;
 }
+.cs-story h2 + .cs-figure, .cs-story h3 + .cs-figure { margin-top: 20px; }
 .cs-figure.is-wide {
   width: min(1040px, calc(100vw - 48px));
   margin-left: 50%;
   transform: translateX(-50%);
 }
-.cs-figure.is-right, .cs-figure.is-left { width: 42%; margin-top: 6px; }
-.cs-figure.is-right { float: right; clear: both; margin-left: 32px; }
-.cs-figure.is-left { float: left; clear: both; margin-right: 32px; }
+.cs-figure.is-wide figcaption { padding-left: max(0px, calc((min(1040px, 100vw - 48px) - 760px) / 2)); }
+.cs-figure:not(.is-wide):not(.is-pair) { display: flex; flex-direction: column; align-items: center; }
+.cs-figure:not(.is-wide):not(.is-pair) img { width: auto; max-width: 100%; max-height: 560px; }
+.cs-figure:not(.is-wide):not(.is-pair) figcaption { text-align: center; }
 .cs-figure.is-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .cs-figure.is-pair img { aspect-ratio: 4 / 5; object-fit: cover; }
 .cs-story-sources { clear: both; margin-top: 56px; padding-top: 24px; border-top: 0.5px solid var(--gray-light); }
@@ -332,7 +339,8 @@ body.cs-round-tags .cs-tag { padding: 4px 11px; border-radius: 999px; }
 .cs-story-sources a { font-size: 13px; line-height: 1.5; color: var(--sky-ink); text-decoration-color: var(--sky); text-underline-offset: 3px; }
 .cs-story-sources a:hover { text-decoration-color: var(--sky-ink); }
 @media (max-width: 640px) {
-  .cs-figure.is-right, .cs-figure.is-left { float: none; width: 100%; margin: 8px 0 28px; }
+  .cs-figure { margin: 28px 0 32px; }
+  .cs-figure:not(.is-wide):not(.is-pair) img { max-height: 70vh; }
   .cs-figure.is-wide { width: calc(100vw - 40px); }
   .cs-figure.is-pair { gap: 8px; }
   .cs-story h2 { font-size: 26px; margin-top: 44px; }
