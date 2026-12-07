@@ -73,7 +73,7 @@ begin
   insert into projects (user_id, toggle_id, title, category, description, url, badge, image_url, tags, sort_order)
   values
     (uid, v_inventor, 'ARNOLD', 'Robotics · Embedded Systems',
-     'An autonomous rover designed to detect and eliminate the Spotted Lanternfly, an invasive species devastating hardwood trees across the eastern United States. Field-validated at Loyola Maryland Arboretum. 2,200 trees protected.',
+     'An autonomous rover that traps and kills the invasive spotted lanternfly, built by a four-person junior design team at Loyola University Maryland.',
      'https://libraryofmorenita-hub.github.io/SLF-Terminator-Rover/', null, null, array['Raspberry Pi','CAD','Python'], 0),
     (uid, v_inventor, 'Neurosect', 'Biomedical Imaging · AI',
      'A speculative multimodal neural imaging system. Combines fMRI, EEG, MEG, and PPG signals in Bayesian consensus to surface latent cognitive patterns. Designed as a rigorous engineering response to precrime imaging concepts explored in science fiction.',
