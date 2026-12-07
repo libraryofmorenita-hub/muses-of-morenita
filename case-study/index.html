@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="../shared/tokens.css">
 <script src="../shared/app-shell.js"></script>
 <style>
 :root {
@@ -16,10 +17,10 @@
   --black-mid:   #1A1A1A;
   --black-soft:  #2A2A2A;
   --gray-dark:   #555555;
-  --gray-mid:    #999999;
+  --gray-mid:    #767676; /* design system ink-muted; #999 read at 2.9:1 */
   --gray-light:  #CCCCCC;
   --gray-faint:  #E8E8E8;
-  --white:       #FAFAFA;
+  --white:       #FFFFFF;
   --pure-white:  #FFFFFF;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body:    "Inter", sans-serif;
@@ -76,9 +77,9 @@ body.cs-loaded { opacity: 1; }
   font-size: 18px;
   color: var(--black);
   text-decoration: none;
-  transition: background 0.2s;
+  transition: background var(--dur-quick) var(--ease-standard);
 }
-.cs-nav-arrow:hover { background: var(--pure-white); }
+.cs-nav-arrow:hover { background: var(--sun); }
 /* The neighbouring story's title, in a translucent tag beside its arrow.
    Hidden until that arrow is hovered or focused; set like the site's
    story cards: a small spaced label over a Cormorant title. */
@@ -105,10 +106,10 @@ body.cs-loaded { opacity: 1; }
 .cs-nav-tag-label {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--gray-dark);
+  color: var(--sky-ink);
 }
 .cs-nav-tag-title {
   font-family: var(--font-display);
@@ -137,6 +138,29 @@ body.cs-loaded { opacity: 1; }
   background-position: center;
   background-color: var(--gray-faint);
   overflow: hidden;
+}
+
+/* Entrance (design system): one orchestrated moment as a story opens.
+   The hero photo settles from 104%; category, title and subhead rise
+   12px into place 120ms apart. Story photos fade in once loaded. */
+@keyframes cs-settle { from { transform: scale(1.04); } to { transform: none; } }
+@keyframes cs-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+body.cs-entered .cs-hero-slide:first-of-type { animation: cs-settle var(--dur-settle) var(--ease-out) both; }
+body.cs-entered .cs-category { animation: cs-rise 700ms var(--ease-out) 150ms both; }
+body.cs-entered .cs-title { animation: cs-rise 700ms var(--ease-out) 270ms both; }
+body.cs-entered .cs-hero-subhead { animation: cs-rise 700ms var(--ease-out) 390ms both; }
+body.cs-entered .cs-tags { animation: cs-rise 700ms var(--ease-out) 510ms both; }
+.cs-story img { opacity: 0; transition: opacity 600ms var(--ease-out); background: var(--paper-soft); }
+.cs-story img.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  body.cs-entered .cs-hero-slide, body.cs-entered .cs-category, body.cs-entered .cs-title,
+  body.cs-entered .cs-hero-subhead, body.cs-entered .cs-tags { animation: none; }
+  .cs-story img { opacity: 1; transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.cs-entered) .cs-category, body:not(.cs-entered) .cs-title,
+  body:not(.cs-entered) .cs-hero-subhead, body:not(.cs-entered) .cs-tags { opacity: 0; }
 }
 
 /* Rotating hero: image_url first, then hero_urls, crossfading. */
@@ -207,17 +231,17 @@ body.cs-loaded { opacity: 1; }
 }
 .cs-tag {
   font-family: var(--font-body);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  border: 0.5px solid var(--gray-light);
-  color: var(--gray-mid);
-  padding: 3px 8px;
+  background: var(--sky-tint);
+  color: var(--sky-ink);
+  padding: 4px 9px;
 }
 /* Music/Performance get a softer, pill-shaped tag — everyone else (and
    the default when ?from= is absent, e.g. archive-stack/bulletin-board's
    hardcoded links) keeps the sharp rectangle above. See ROLE_CONFIG. */
-body.cs-round-tags .cs-tag { padding: 3px 10px; border-radius: 999px; }
+body.cs-round-tags .cs-tag { padding: 4px 11px; border-radius: 999px; }
 
 .cs-section { margin-bottom: 40px; }
 .cs-section-label {
@@ -261,6 +285,26 @@ body.cs-round-tags .cs-tag { padding: 3px 10px; border-radius: 999px; }
   text-wrap: balance;
 }
 .cs-story h2:first-child { margin-top: 0; }
+.cs-story h3 {
+  clear: both;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--black);
+  margin: 36px 0 12px;
+}
+.cs-story p strong, .cs-story li strong { font-weight: 500; color: var(--black); }
+.cs-story p a, .cs-story li a { color: var(--sky-ink); text-decoration-color: var(--sky); text-underline-offset: 3px; }
+.cs-story ul, .cs-story ol { margin: 0 0 22px; padding-left: 22px; font-weight: 300; font-size: 16px; line-height: 1.75; }
+.cs-story li { margin-bottom: 6px; }
+.cs-story li::marker { color: var(--sky-ink); }
+.cs-table-wrap { clear: both; overflow-x: auto; margin: 8px 0 28px; }
+.cs-story table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.cs-story th { text-align: left; font-weight: 500; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray-mid); border-bottom: 1px solid var(--black); padding: 8px 12px 8px 0; }
+.cs-story td { font-weight: 300; border-bottom: 0.5px solid var(--gray-light); padding: 10px 12px 10px 0; vertical-align: top; }
+.cs-story td.num, .cs-story th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cs-story tr.total td { font-weight: 500; border-bottom: 0; border-top: 1px solid var(--black); }
 .cs-figure { margin: 8px 0 32px; }
 .cs-figure img { display: block; width: 100%; height: auto; }
 .cs-figure figcaption {
@@ -285,7 +329,8 @@ body.cs-round-tags .cs-tag { padding: 3px 10px; border-radius: 999px; }
   color: var(--gray-mid); margin-bottom: 12px;
 }
 .cs-story-sources ul { list-style: none; display: grid; gap: 8px; }
-.cs-story-sources a { font-size: 13px; line-height: 1.5; color: var(--gray-dark); }
+.cs-story-sources a { font-size: 13px; line-height: 1.5; color: var(--sky-ink); text-decoration-color: var(--sky); text-underline-offset: 3px; }
+.cs-story-sources a:hover { text-decoration-color: var(--sky-ink); }
 @media (max-width: 640px) {
   .cs-figure.is-right, .cs-figure.is-left { float: none; width: 100%; margin: 8px 0 28px; }
   .cs-figure.is-wide { width: calc(100vw - 40px); }
@@ -322,15 +367,18 @@ body.cs-story-mode .cs-gallery { display: none !important; }
 .cs-cta { margin-top: 8px; }
 .cs-link {
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--black);
-  border-bottom: 1px solid var(--black);
-  padding-bottom: 2px;
+  padding: 2px 2px 3px;
+  background: linear-gradient(var(--sun), var(--sun)) 0 100% / 100% 3px no-repeat;
+  transition: background-size var(--dur-tag) var(--ease-out);
   text-decoration: none;
   display: inline-block;
 }
+.cs-link:hover { background-size: 100% 100%; }
+.cs-link:focus-visible, .cs-nav-arrow:focus-visible, .cs-back:focus-visible { outline: var(--focus-width) solid var(--sky-ink); outline-offset: 3px; }
 .cs-link-inactive {
   font-family: var(--font-body);
   font-size: 10px;
@@ -360,7 +408,7 @@ body.cs-story-mode .cs-gallery { display: none !important; }
 .cs-meta-item { display: none; min-width: 100px; }
 .cs-meta-label {
   font-family: var(--font-body);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gray-mid);
@@ -565,11 +613,51 @@ function renderStory(blocks) {
     img.src = resolveImageUrl(b.src);
     img.alt = b.alt || '';
     img.loading = 'lazy';
+    const shown = () => img.classList.add('is-loaded');
+    img.addEventListener('load', shown);
+    img.addEventListener('error', shown);
+    if (img.complete) shown();
     return img;
+  };
+  // Inline markup inside story text: **bold**, *italic* and [label](https://url).
+  // Built as DOM nodes, never HTML strings, so text from the database stays text.
+  const inline = (parent, text) => {
+    const re = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (m[1] != null) parent.appendChild(el('strong', null, m[1]));
+      else if (m[2] != null) parent.appendChild(el('em', null, m[2]));
+      else { const a = el('a', null, m[3]); a.href = m[4]; a.target = '_blank'; a.rel = 'noopener'; parent.appendChild(a); }
+      last = re.lastIndex;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+    return parent;
   };
   blocks.forEach((b) => {
     if (b.type === 'h') root.appendChild(el('h2', null, b.text));
-    else if (b.type === 'p') root.appendChild(el('p', null, b.text));
+    else if (b.type === 'h3') root.appendChild(el('h3', null, b.text));
+    else if (b.type === 'p') root.appendChild(inline(el('p'), b.text || ''));
+    else if (b.type === 'list') {
+      const list = el(b.ordered ? 'ol' : 'ul');
+      (b.items || []).forEach((t) => list.appendChild(inline(el('li'), t)));
+      root.appendChild(list);
+    } else if (b.type === 'table') {
+      const wrap = el('div', 'cs-table-wrap');
+      const table = el('table');
+      const num = b.numeric || [];
+      const head = el('tr');
+      (b.head || []).forEach((h, i) => head.appendChild(el('th', num.includes(i) ? 'num' : null, h)));
+      const thead = el('thead'); thead.appendChild(head); table.appendChild(thead);
+      const tbody = el('tbody');
+      (b.rows || []).forEach((r, ri) => {
+        const tr = el('tr', b.totalLast && ri === b.rows.length - 1 ? 'total' : null);
+        r.forEach((c, i) => tr.appendChild(inline(el('td', num.includes(i) ? 'num' : null), String(c))));
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody); wrap.appendChild(table); root.appendChild(wrap);
+      if (b.caption) root.appendChild(el('p', 'cs-table-note', b.caption));
+    }
     else if (b.type === 'img') {
       const fig = el('figure', 'cs-figure' + (b.layout && b.layout !== 'column' ? ' is-' + b.layout : ''));
       fig.appendChild(image(b));
@@ -612,7 +700,7 @@ function startHeroRotation(hero, urls) {
     hero.insertBefore(el, scrim);
     return el;
   });
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let current = 0;
   setInterval(() => {
     if (document.hidden) return;
@@ -634,11 +722,7 @@ function render(p) {
 
   const hero = document.getElementById('cs-hero');
   const heroImages = [p.image_url, ...(p.hero_urls || [])].filter(Boolean);
-  if (heroImages.length === 1) {
-    hero.style.backgroundImage = `url(${resolveImageUrl(heroImages[0])})`;
-  } else if (heroImages.length > 1) {
-    startHeroRotation(hero, heroImages.map(resolveImageUrl));
-  }
+  if (heroImages.length) startHeroRotation(hero, heroImages.map(resolveImageUrl));
 
   document.getElementById('cs-category').textContent = p.category || '';
   document.getElementById('cs-title').textContent = p.title;
@@ -787,6 +871,7 @@ async function load() {
   const { data, error } = await sb.from('projects').select('*, profiles(display_name,handle)').eq('id', id).maybeSingle();
   if (error || !data) { showError(); return; }
   render(data);
+  requestAnimationFrame(() => document.body.classList.add('cs-entered'));
   setupNav(data);
 }
 

@@ -1,0 +1,56 @@
+/* Morenita Technology Site — generated from tokens.json */
+/* Variables only on the site: the type styles live in the design system as reference, applied through each page's own classes. */
+:root, [data-theme="light"] {
+  --paper: #ffffff;
+  --paper-soft: #f5f5f5;
+  --ink: #111111;
+  --ink-body: #1a1a1a;
+  --ink-soft: #555555;
+  --ink-muted: #767676;
+  --rule: #dddddd;
+  --sun: #ffd21f;
+  --sun-soft: #ffe14d;
+  --sun-tint: #fff4c2;
+  --sky: #7cc6f0;
+  --sky-tint: #e8f5fd;
+  --sky-ink: #0a6aa1;
+  --night: #111111;
+  --night-soft: #1a1a1a;
+  --on-night: #eeeeee;
+  --on-night-soft: #aaaaaa;
+  --mark-gold: #e3a235;
+  --success: #7aaf8a;
+  --error: #c0392b;
+  --scrim: rgba(10,10,10,0.85);
+  --glass: rgba(255,255,255,0.82);
+}
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-56: 56px;
+  --space-96: 96px;
+  --radius-none: 0;
+  --radius-pill: 999px;
+  --measure: 760px;
+  --wide: 1040px;
+  --side-photo: 42%;
+  --breakpoint-phone: 640px;
+  --hairline: 0.5px;
+  --rule-width: 1px;
+  --underline: 3px;
+  --focus-width: 2px;
+  --dur-quick: 180ms;
+  --dur-tag: 200ms;
+  --dur-settle: 1200ms;
+  --dur-crossfade: 1400ms;
+  --dur-hero-hold: 6000ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-standard: ease;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
