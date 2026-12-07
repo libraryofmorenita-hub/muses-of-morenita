@@ -2936,6 +2936,14 @@ function navigate(route) {
   window.location.hash = '#' + route;
 }
 
+// Remember the view the visitor is on, so a story's Back link can return
+// to it (a referrer drops the hash).
+function rememberRoute() {
+  try { sessionStorage.setItem('site.route', window.location.hash || ''); } catch (e) { /* private window */ }
+}
+window.addEventListener('hashchange', rememberRoute);
+rememberRoute();
+
 function showPage(route) {
   const pageId = routes[route] || routes['/'];
 
