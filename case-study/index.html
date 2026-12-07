@@ -426,6 +426,55 @@ body.cs-story-mode .cs-gallery { display: none !important; }
   .cs-hero-content { padding: 24px; }
   .cs-body { padding: 32px 20px 64px; }
 }
+
+/* ── Live build: phases, this week, asks and the build log ── */
+.cs-live { border: 1px solid var(--rule); background: var(--sky-tint); padding: 28px 28px 24px; margin-bottom: 40px; }
+.cs-live[hidden], .cs-live-after[hidden] { display: none !important; }
+.cs-live-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-family: var(--font-body); font-size: 12px; color: var(--ink-soft); margin-bottom: 20px; }
+.cs-live-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
+.cs-live-dot { width: 9px; height: 9px; border-radius: var(--radius-pill); background: var(--rule); position: relative; }
+.cs-live-dot.is-fresh { background: var(--sun); box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.cs-live-dot.is-fresh::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 2px solid var(--sun); opacity: 0; animation: cs-ping 2.4s var(--ease-out) infinite; }
+@keyframes cs-ping { 0% { transform: scale(.6); opacity: .9; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+.cs-live-repo { color: var(--sky-ink); font-weight: 600; text-decoration: none; }
+.cs-live-repo:hover { text-decoration: underline; }
+.cs-phases { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.cs-phase { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; position: relative; padding-bottom: 18px; }
+.cs-phase:last-child { padding-bottom: 0; }
+.cs-phase::before { content: ""; position: absolute; left: 13px; top: 26px; bottom: 0; width: 2px; background: var(--rule); }
+.cs-phase:last-child::before { display: none; }
+.cs-phase-mark { width: 28px; height: 28px; border-radius: var(--radius-pill); border: 2px solid var(--rule); background: var(--paper); display: grid; place-items: center; font-family: var(--font-body); font-size: 11px; font-weight: 600; color: var(--ink-muted); position: relative; z-index: 1; }
+.cs-phase.is-done .cs-phase-mark { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.cs-phase.is-active .cs-phase-mark { background: var(--sun); border-color: var(--ink); color: var(--ink); }
+.cs-phase-title { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.2; color: var(--ink); padding-top: 2px; }
+.cs-phase.is-planned .cs-phase-title { color: var(--ink-soft); }
+.cs-phase-detail { font-family: var(--font-body); font-size: 13px; line-height: 1.55; color: var(--ink-soft); margin-top: 2px; }
+.cs-phase-now { margin-top: 10px; font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: var(--ink-body); background: var(--paper); border-left: 3px solid var(--sun); padding: 10px 12px; }
+.cs-phase-now b { display: block; font-size: 11px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+body.cs-entered .cs-live .cs-phase { animation: cs-rise 600ms var(--ease-out) both; animation-delay: calc(450ms + var(--i) * 90ms); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-live-dot.is-fresh::after { animation: none; }
+  body.cs-entered .cs-live .cs-phase { animation: none; }
+}
+.cs-live-after { margin-top: 48px; display: grid; gap: 40px; }
+.cs-live-h { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.15; color: var(--ink); margin: 0 0 16px; }
+.cs-asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.cs-ask { border: 1px solid var(--rule); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 8px; background: var(--paper); }
+.cs-ask-title { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.2; color: var(--ink); }
+.cs-ask-body { font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: var(--ink-body); margin: 0; }
+.cs-ask-link { margin-top: auto; align-self: flex-start; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--ink); background: var(--sun); padding: 8px 14px; text-decoration: none; transition: background var(--dur-quick) var(--ease-standard); }
+.cs-ask-link:hover { background: var(--sun-soft); }
+.cs-ask-link:focus-visible { outline: var(--focus-width) solid var(--sky-ink); outline-offset: 2px; }
+.cs-ask-note { font-family: var(--font-body); font-size: 12px; color: var(--ink-muted); margin-top: 10px; }
+.cs-log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.cs-log-item { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.cs-log-date { font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--sky-ink); padding-top: 3px; }
+.cs-log-body { font-family: var(--font-body); font-size: 15px; line-height: 1.65; color: var(--ink-body); margin: 0; }
+.cs-log-body img { display: block; margin-top: 12px; max-width: 100%; }
+@media (max-width: 640px) {
+  .cs-live { padding: 20px 16px; }
+  .cs-log-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
 </style>
 </head>
 <body>
@@ -448,7 +497,24 @@ body.cs-story-mode .cs-gallery { display: none !important; }
   <div class="cs-body">
     <div class="cs-tags" id="cs-tags"></div>
 
+    <section class="cs-live" id="cs-live" hidden aria-label="Build status">
+      <div class="cs-live-status" id="cs-live-status"></div>
+      <ol class="cs-phases" id="cs-phases"></ol>
+    </section>
+
     <div class="cs-section" id="cs-story-wrap" style="display:none;"><div class="cs-story" id="cs-story"></div></div>
+
+    <div class="cs-live-after" id="cs-live-after" hidden>
+      <section id="cs-asks-wrap" hidden>
+        <h2 class="cs-live-h">Help wanted</h2>
+        <div class="cs-asks" id="cs-asks"></div>
+        <p class="cs-ask-note">Every note reaches Amelia directly at missameliava@gmail.com.</p>
+      </section>
+      <section id="cs-log-wrap" hidden>
+        <h2 class="cs-live-h">Build log</h2>
+        <ol class="cs-log" id="cs-log"></ol>
+      </section>
+    </div>
 
     <div class="cs-section" id="cs-problem-wrap">
       <div class="cs-section-label">The Problem</div>
@@ -865,12 +931,88 @@ function setupNav(p) {
     });
 }
 
+
+// Live build: if this project is in the Workshop, show its phases, this
+// week's work, open asks and dated build log.
+function wsDaysAgo(dateStr) {
+  if (!dateStr) return null;
+  const [y, m, d] = String(dateStr).slice(0, 10).split('-').map(Number);
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  return Math.round((now - new Date(y, m - 1, d)) / 86400000);
+}
+function wsUpdated(n) {
+  if (n === null) return 'First build note coming soon';
+  if (n <= 0) return 'Updated today';
+  if (n === 1) return 'Updated yesterday';
+  if (n < 30) return 'Updated ' + n + ' days ago';
+  const mo = Math.round(n / 30);
+  return 'Updated ' + mo + (mo === 1 ? ' month ago' : ' months ago');
+}
+function wsDate(dateStr) {
+  const [y, m, d] = String(dateStr).slice(0, 10).split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+function wsLink(u) {
+  const t = String(u || '').trim();
+  return /^(https?:|mailto:)/i.test(t) ? t : '';
+}
+async function renderLive(projectId) {
+  try {
+    const [w, u] = await Promise.all([
+      sb.from('workshop').select('*').eq('project_id', projectId).maybeSingle(),
+      sb.from('workshop_updates').select('*').eq('project_id', projectId).order('posted_on', { ascending: false })
+    ]);
+    const p = w.data;
+    if (w.error || !p) return;
+    const logs = (u.data || []);
+    const n = wsDaysAgo(logs[0] && logs[0].posted_on);
+    const phases = Array.isArray(p.phases) ? p.phases : [];
+    const activeIdx = phases.findIndex(ph => ph.status === 'active');
+    const cur = activeIdx >= 0 ? activeIdx : Math.max(0, (p.current_phase || 1) - 1);
+
+    const status = document.getElementById('cs-live-status');
+    status.innerHTML =
+      `<span class="cs-live-badge"><span class="cs-live-dot${n !== null && n <= 14 ? ' is-fresh' : ''}" aria-hidden="true"></span>On the bench</span>` +
+      `<span>Phase ${cur + 1} of ${phases.length}</span><span>${esc(wsUpdated(n))}</span>` +
+      (wsLink(p.repo_url) ? `<a class="cs-live-repo" href="${esc(wsLink(p.repo_url))}" target="_blank" rel="noopener">Open source on GitHub</a>` : '');
+
+    document.getElementById('cs-phases').innerHTML = phases.map((ph, i) => {
+      const st = ph.status === 'done' ? 'done' : ph.status === 'active' ? 'active' : 'planned';
+      const mark = st === 'done' ? '&#10003;' : String(i + 1);
+      const now = (i === cur && p.now_text) ? `<div class="cs-phase-now"><b>This week</b>${esc(p.now_text)}</div>` : '';
+      return `<li class="cs-phase is-${st}" style="--i:${i}"${st === 'active' ? ' aria-current="step"' : ''}>
+        <span class="cs-phase-mark" aria-hidden="true">${mark}</span>
+        <div><div class="cs-phase-title">${esc(ph.title || '')}</div>${ph.detail ? `<div class="cs-phase-detail">${esc(ph.detail)}</div>` : ''}${now}</div>
+      </li>`;
+    }).join('');
+    document.getElementById('cs-live').hidden = false;
+
+    const asks = (Array.isArray(p.asks) ? p.asks : []).filter(a => a && a.title);
+    if (asks.length) {
+      document.getElementById('cs-asks').innerHTML = asks.map(a => {
+        const href = wsLink(a.url);
+        const ext = /^https?:/i.test(href);
+        return `<div class="cs-ask"><div class="cs-ask-title">${esc(a.title)}</div><p class="cs-ask-body">${esc(a.body || '')}</p>` +
+          (href ? `<a class="cs-ask-link" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(a.label || 'Get in touch')}</a>` : '') + `</div>`;
+      }).join('');
+      document.getElementById('cs-asks-wrap').hidden = false;
+    }
+    document.getElementById('cs-log').innerHTML = logs.length
+      ? logs.map(l => `<li class="cs-log-item"><time class="cs-log-date" datetime="${esc(l.posted_on)}">${esc(wsDate(l.posted_on))}</time>` +
+          `<p class="cs-log-body">${esc(l.body)}${l.image_url ? `<img src="${esc(resolveImageUrl(l.image_url))}" alt="" loading="lazy">` : ''}</p></li>`).join('')
+      : `<li class="cs-log-item"><span class="cs-log-date">Soon</span><p class="cs-log-body">The first build note goes up this week.</p></li>`;
+    document.getElementById('cs-log-wrap').hidden = false;
+    document.getElementById('cs-live-after').hidden = false;
+  } catch (e) { /* a missing Workshop row leaves the story as is */ }
+}
+
 async function load() {
   requestAnimationFrame(() => document.body.classList.add('cs-loaded'));
   if (!id) { showError(); return; }
   const { data, error } = await sb.from('projects').select('*, profiles(display_name,handle)').eq('id', id).maybeSingle();
   if (error || !data) { showError(); return; }
   render(data);
+  await renderLive(data.id);
   requestAnimationFrame(() => document.body.classList.add('cs-entered'));
   setupNav(data);
 }
