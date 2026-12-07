@@ -79,31 +79,47 @@ body.cs-loaded { opacity: 1; }
   transition: background 0.2s;
 }
 .cs-nav-arrow:hover { background: var(--pure-white); }
-/* The neighbouring story's title, in a translucent tag beside its arrow. */
+/* The neighbouring story's title, in a translucent tag beside its arrow.
+   Hidden until that arrow is hovered or focused; set like the site's
+   story cards: a small spaced label over a Cormorant title. */
 .cs-nav-tag {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  max-width: 220px;
-  padding: 7px 12px;
-  background: rgba(255,255,255,0.72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  font-family: var(--font-body);
-  font-size: 11px;
-  line-height: 1.35;
-  color: var(--black-mid);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: max-content;
+  max-width: 240px;
+  padding: 9px 14px 10px;
+  background: rgba(255,255,255,0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   pointer-events: none;
-  opacity: 0.85;
-  transition: opacity 0.2s, background 0.2s;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
-.cs-nav-prev .cs-nav-tag { left: calc(100% + 6px); }
-.cs-nav-next .cs-nav-tag { right: calc(100% + 6px); }
-.cs-nav-arrow:hover .cs-nav-tag, .cs-nav-arrow:focus-visible .cs-nav-tag { opacity: 1; background: rgba(255,255,255,0.94); }
+.cs-nav-prev .cs-nav-tag { left: calc(100% + 8px); transform: translate(-4px, -50%); text-align: left; }
+.cs-nav-next .cs-nav-tag { right: calc(100% + 8px); transform: translate(4px, -50%); text-align: right; }
+.cs-nav-arrow:hover .cs-nav-tag,
+.cs-nav-arrow:focus-visible .cs-nav-tag { opacity: 1; transform: translate(0, -50%); }
+.cs-nav-tag-label {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray-dark);
+}
+.cs-nav-tag-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.15;
+  color: var(--black);
+  text-wrap: balance;
+}
 .cs-nav-tag:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .cs-nav-tag { transition: none; } }
 .cs-nav-prev { left: 16px; }
 .cs-nav-next { right: 16px; }
 @media (max-width: 640px) {
@@ -721,8 +737,20 @@ function setupNav(p) {
       const label = (s) => s ? s.title : '';
       const prevTitle = idx > 0 ? label(siblings[idx - 1]) : '';
       const nextTitle = idx < siblings.length - 1 ? label(siblings[idx + 1]) : '';
-      document.getElementById('cs-nav-prev-tag').textContent = prevTitle;
-      document.getElementById('cs-nav-next-tag').textContent = nextTitle;
+      const fillTag = (tagId, label, title) => {
+        const tag = document.getElementById(tagId);
+        tag.textContent = '';
+        if (!title) return;
+        const l = document.createElement('span');
+        l.className = 'cs-nav-tag-label';
+        l.textContent = label;
+        const t = document.createElement('span');
+        t.className = 'cs-nav-tag-title';
+        t.textContent = title;
+        tag.append(l, t);
+      };
+      fillTag('cs-nav-prev-tag', 'Previous', prevTitle);
+      fillTag('cs-nav-next-tag', 'Next', nextTitle);
       if (prevTitle) prevBtn.setAttribute('aria-label', 'Previous story: ' + prevTitle);
       if (nextTitle) nextBtn.setAttribute('aria-label', 'Next story: ' + nextTitle);
 
