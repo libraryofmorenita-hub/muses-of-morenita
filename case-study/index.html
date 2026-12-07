@@ -97,6 +97,18 @@ body.cs-loaded { opacity: 1; }
   overflow: hidden;
 }
 
+/* Rotating hero: image_url first, then hero_urls, crossfading. */
+.cs-hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.cs-hero-slide.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cs-hero-slide { transition: none; } }
+
 .cs-scrim {
   position: absolute;
   inset: 0;
@@ -413,6 +425,27 @@ function toggleSection(wrapId, textId, value) {
   }
 }
 
+// Several hero photos: stack them under the scrim and crossfade every 6 s.
+// With reduced motion the first photo stays put.
+function startHeroRotation(hero, urls) {
+  const scrim = hero.querySelector('.cs-scrim');
+  const slides = urls.map((url, i) => {
+    const el = document.createElement('div');
+    el.className = 'cs-hero-slide' + (i === 0 ? ' is-on' : '');
+    el.style.backgroundImage = `url(${url})`;
+    hero.insertBefore(el, scrim);
+    return el;
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let current = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    slides[current].classList.remove('is-on');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('is-on');
+  }, 6000);
+}
+
 function showError() {
   document.getElementById('cs-root').innerHTML =
     '<div class="cs-error">Project not found.<br><a href="../" id="cs-error-back">&larr; Back</a></div>';
@@ -424,7 +457,12 @@ function render(p) {
   document.title = p.title + ' — ' + (owner.display_name || 'Amelia-Viktoria Arabe');
 
   const hero = document.getElementById('cs-hero');
-  if (p.image_url) hero.style.backgroundImage = `url(${resolveImageUrl(p.image_url)})`;
+  const heroImages = [p.image_url, ...(p.hero_urls || [])].filter(Boolean);
+  if (heroImages.length === 1) {
+    hero.style.backgroundImage = `url(${resolveImageUrl(heroImages[0])})`;
+  } else if (heroImages.length > 1) {
+    startHeroRotation(hero, heroImages.map(resolveImageUrl));
+  }
 
   document.getElementById('cs-category').textContent = p.category || '';
   document.getElementById('cs-title').textContent = p.title;
