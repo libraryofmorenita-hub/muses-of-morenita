@@ -62,21 +62,12 @@ begin
     (uid, v_engineer, 'Muses of Morenita Platform', 'Full-Stack · SaaS',
      'A platform for multi-hyphenate creatives to organize every version of their career. Built full-stack with React and Supabase. Includes portfolio profiles, publishing tools, a digital product archive, and business infrastructure for creative professionals.',
      'https://libraryofmorenita.org', null, null, array['React','Supabase','JavaScript'], 0),
-    (uid, v_engineer, 'Kairos', 'Full-Stack · iOS',
-     'A time-awareness app built in Flutter. Kairos helps users develop a more intentional relationship with how they spend their time. Revenue and subscription logic handled via RevenueCat. Currently in active development.',
-     null, 'In Development', null, array['Flutter','Supabase','RevenueCat'], 1),
     (uid, v_engineer, 'Morenita Signals', 'ML · Data Pipeline',
      'An internal data pipeline and content intelligence system. Surfaces patterns across creative output, audience signals, and platform data using TF-IDF and FastAPI. Feeds strategy decisions across Morenita properties.',
      null, 'In Development', null, array['Python','FastAPI','TF-IDF'], 2),
     (uid, v_engineer, 'Ballmecca', 'iOS · Android',
      'A youth sports coaching platform connecting athletes with verified coaches through asynchronous video feedback. Addresses the gap created by 68% of youth coaches being unpaid volunteers. Built in React Native.',
-     'https://ballmecca.vercel.app', null, null, array['React Native','Coaching'], 3),
-    (uid, v_engineer, 'Oceánica Treatment Center', 'Web Design · Brand',
-     'Full web build and brand system for a behavioral health treatment center. Designed and developed a TypeScript and React site with Supabase backend for intake forms and internal operations. Private client work.',
-     null, 'Client', null, array['React','TypeScript','Supabase'], 4),
-    (uid, v_engineer, 'YK Entertainment', 'Web Design',
-     'Website design and SEO buildout for an entertainment company. Delivered via Wix Studio with custom architecture and on-page SEO optimization. Private client work.',
-     null, 'Client', null, array['Wix Studio','SEO'], 5);
+     'https://ballmecca.vercel.app', null, null, array['React Native','Coaching'], 3);
 
   -- ── Inventor projects ───────────────────────────────────
   insert into projects (user_id, toggle_id, title, category, description, url, badge, image_url, tags, sort_order)
