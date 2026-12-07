@@ -195,6 +195,17 @@ body.cs-round-tags .cs-tag { padding: 3px 10px; border-radius: 999px; }
   white-space: pre-line;
 }
 
+/* A photo under a story section (section_images). */
+.cs-section-image {
+  display: block;
+  max-width: 100%;
+  max-height: 640px;
+  width: auto;
+  height: auto;
+  margin: 28px 0 0;
+}
+.cs-gallery:has(> .cs-gallery-item:only-child) { grid-template-columns: 1fr; }
+
 .cs-gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -478,6 +489,22 @@ function render(p) {
   toggleSection('cs-process-wrap', 'cs-process-text', p.case_process);
   toggleSection('cs-outcome-wrap', 'cs-outcome-text', p.case_outcome);
   toggleSection('cs-credits-wrap', 'cs-credits-text', p.credits);
+
+  // A photo under any section, from section_images {problem, process, outcome, credits}.
+  const sectionImages = p.section_images || {};
+  ['problem', 'process', 'outcome', 'credits'].forEach((key) => {
+    const wrap = document.getElementById(`cs-${key}-wrap`);
+    const old = wrap.querySelector('.cs-section-image');
+    if (old) old.remove();
+    if (!sectionImages[key] || wrap.style.display === 'none') return;
+    const img = document.createElement('img');
+    img.className = 'cs-section-image';
+    const entry = sectionImages[key];
+    img.src = resolveImageUrl(typeof entry === 'string' ? entry : entry.src);
+    img.alt = (typeof entry === 'object' && entry.alt) || '';
+    img.loading = 'lazy';
+    wrap.appendChild(img);
+  });
 
   const metaFields = [
     ['role', 'cs-meta-role-wrap', 'cs-meta-role'],
