@@ -66,8 +66,8 @@ begin
      'An internal data pipeline and content intelligence system. Surfaces patterns across creative output, audience signals, and platform data using TF-IDF and FastAPI. Feeds strategy decisions across Morenita properties.',
      null, 'In Development', null, array['Python','FastAPI','TF-IDF'], 2),
     (uid, v_engineer, 'Ballmecca', 'iOS · Android',
-     'A youth sports coaching platform connecting athletes with verified coaches through asynchronous video feedback. Addresses the gap created by 68% of youth coaches being unpaid volunteers. Built in React Native.',
-     'https://ballmecca.vercel.app', null, null, array['React Native','Coaching'], 3);
+     'Ballmecca connects young athletes with verified coaches through video feedback, and gives coaches a way to grow a business beyond their own town.',
+     'https://ballmecca.vercel.app', null, 'stories/ballmecca/hero-basketball.jpg', array['React Native','Firebase','UI/UX','Creative direction'], 3);
 
   -- ── Inventor projects ───────────────────────────────────
   insert into projects (user_id, toggle_id, title, category, description, url, badge, image_url, tags, sort_order)
