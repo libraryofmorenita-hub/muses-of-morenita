@@ -97,6 +97,18 @@ body.cs-loaded { opacity: 1; }
   overflow: hidden;
 }
 
+/* Rotating hero: image_url first, then hero_urls, crossfading. */
+.cs-hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.cs-hero-slide.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cs-hero-slide { transition: none; } }
+
 .cs-scrim {
   position: absolute;
   inset: 0;
@@ -183,6 +195,17 @@ body.cs-round-tags .cs-tag { padding: 3px 10px; border-radius: 999px; }
   white-space: pre-line;
 }
 
+/* A photo under a story section (section_images). */
+.cs-section-image {
+  display: block;
+  max-width: 100%;
+  max-height: 640px;
+  width: auto;
+  height: auto;
+  margin: 28px 0 0;
+}
+.cs-gallery:has(> .cs-gallery-item:only-child) { grid-template-columns: 1fr; }
+
 .cs-gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -260,7 +283,7 @@ body.cs-round-tags .cs-tag { padding: 3px 10px; border-radius: 999px; }
 <body>
 
 <div id="cs-root">
-  <a class="cs-back" href="../portfolio/">&larr; Back to Portfolio</a>
+  <a class="cs-back" href="../">&larr; Back to Morenita Technology</a>
   <div class="cs-position" id="cs-position"></div>
   <a class="cs-nav-arrow cs-nav-prev" id="cs-nav-prev" href="#" aria-label="Previous project">&larr;</a>
   <a class="cs-nav-arrow cs-nav-next" id="cs-nav-next" href="#" aria-label="Next project">&rarr;</a>
@@ -336,23 +359,60 @@ const from = new URLSearchParams(window.location.search).get('from');
 // "Back to Portfolio" needs to return to that same isolated view (?share=),
 // not the hash route (#), which shows the full switcher and every hat.
 const isolated = new URLSearchParams(window.location.search).get('share') === '1';
-const backHref = from ? '../portfolio/' + (isolated ? `?share=${from}` : `#${from}`) : null;
-if (backHref) {
-  const backLink = document.querySelector('.cs-back');
-  if (backLink) backLink.href = backHref;
+// Back goes to the page the visitor came from (the Morenita Technology home
+// page, the Archive, the Observatory, a portfolio), and to the home page when
+// they arrived from outside the site. Prev/next swap stories with
+// location.replace, so one step back in history is always that page, with its
+// scroll position and route intact.
+const ORIGIN_KEY = 'cs.origin';
+function sameSite(url) {
+  try { return new URL(url).origin === location.origin; } catch (e) { return false; }
+}
+function isCaseStudy(url) {
+  try { return new URL(url).pathname.indexOf('/case-study/') !== -1; } catch (e) { return false; }
+}
+function readStore(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function writeStore(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* private window */ } }
+
+const SITE_ROOT = new URL('../', location.href).href;
+let origin = null;
+if (sameSite(document.referrer) && !isCaseStudy(document.referrer)) {
+  origin = document.referrer;
+  // The home page keeps its view in the hash (#archive, #mission), which a
+  // referrer drops; the home page saves its route for us before it is left.
+  const savedRoute = readStore('site.route');
+  if (origin.split('#')[0] === SITE_ROOT && savedRoute) origin = SITE_ROOT + savedRoute;
+  writeStore(ORIGIN_KEY, origin);
+} else if (sameSite(document.referrer) && isCaseStudy(document.referrer)) {
+  origin = readStore(ORIGIN_KEY);
+}
+const cameFromSite = !!origin;
+const backHref = origin || SITE_ROOT;
+
+function backLabel(url) {
+  const path = new URL(url).pathname.replace(SITE_ROOT.replace(location.origin, ''), '/');
+  const hash = new URL(url).hash;
+  if (path === '/' || path === '/index.html') {
+    if (/archive/i.test(hash)) return 'Back to the Archive';
+    if (/mission/i.test(hash)) return 'Back to the Mission';
+    if (/about/i.test(hash)) return 'Back to About';
+    return 'Back to Morenita Technology';
+  }
+  if (path.indexOf('/portfolio') === 0) return 'Back to the Portfolio';
+  if (path.indexOf('/observatory') === 0) return 'Back to the Observatory';
+  if (path.indexOf('/board') === 0) return 'Back to the Board';
+  return 'Back';
 }
 
-// Once the project's owner is known (render(), below), the back-link needs
-// their handle too — otherwise a second Muse's project would send visitors
-// back to Amelia's portfolio instead of hers. Default handle is omitted so
-// every existing link (none of which carry a handle) is untouched.
-function backHrefWithHandle(handle) {
-  if (!backHref || !handle || handle === 'amelia-arabe') return backHref;
-  const sep = backHref.includes('?') ? '&' : '?';
-  const hashIdx = backHref.indexOf('#');
-  if (hashIdx === -1) return `${backHref}${sep}u=${encodeURIComponent(handle)}`;
-  return `${backHref.slice(0, hashIdx)}${sep}u=${encodeURIComponent(handle)}${backHref.slice(hashIdx)}`;
+function wireBack(link) {
+  if (!link) return;
+  link.href = backHref;
+  link.innerHTML = '&larr; ' + backLabel(backHref);
+  link.addEventListener('click', (e) => {
+    if (cameFromSite && history.length > 1) { e.preventDefault(); history.back(); }
+  });
 }
+wireBack(document.querySelector('.cs-back'));
 
 const cfg = ROLE_CONFIG[from] || ROLE_CONFIG.engineer;
 const CTA_LABEL = cfg.ctaLabel;
@@ -376,20 +436,44 @@ function toggleSection(wrapId, textId, value) {
   }
 }
 
+// Several hero photos: stack them under the scrim and crossfade every 6 s.
+// With reduced motion the first photo stays put.
+function startHeroRotation(hero, urls) {
+  const scrim = hero.querySelector('.cs-scrim');
+  const slides = urls.map((url, i) => {
+    const el = document.createElement('div');
+    el.className = 'cs-hero-slide' + (i === 0 ? ' is-on' : '');
+    el.style.backgroundImage = `url(${url})`;
+    hero.insertBefore(el, scrim);
+    return el;
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let current = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    slides[current].classList.remove('is-on');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('is-on');
+  }, 6000);
+}
+
 function showError() {
   document.getElementById('cs-root').innerHTML =
-    '<div class="cs-error">Project not found.<br><a href="../portfolio/" id="cs-error-back">&larr; Back to Portfolio</a></div>';
-  if (backHref) document.getElementById('cs-error-back').href = backHref;
+    '<div class="cs-error">Project not found.<br><a href="../" id="cs-error-back">&larr; Back</a></div>';
+  wireBack(document.getElementById('cs-error-back'));
 }
 
 function render(p) {
   const owner = p.profiles || {};
   document.title = p.title + ' — ' + (owner.display_name || 'Amelia-Viktoria Arabe');
-  const backLink = document.querySelector('.cs-back');
-  if (backLink && backHref) backLink.href = backHrefWithHandle(owner.handle);
 
   const hero = document.getElementById('cs-hero');
-  if (p.image_url) hero.style.backgroundImage = `url(${resolveImageUrl(p.image_url)})`;
+  const heroImages = [p.image_url, ...(p.hero_urls || [])].filter(Boolean);
+  if (heroImages.length === 1) {
+    hero.style.backgroundImage = `url(${resolveImageUrl(heroImages[0])})`;
+  } else if (heroImages.length > 1) {
+    startHeroRotation(hero, heroImages.map(resolveImageUrl));
+  }
 
   document.getElementById('cs-category').textContent = p.category || '';
   document.getElementById('cs-title').textContent = p.title;
@@ -405,6 +489,22 @@ function render(p) {
   toggleSection('cs-process-wrap', 'cs-process-text', p.case_process);
   toggleSection('cs-outcome-wrap', 'cs-outcome-text', p.case_outcome);
   toggleSection('cs-credits-wrap', 'cs-credits-text', p.credits);
+
+  // A photo under any section, from section_images {problem, process, outcome, credits}.
+  const sectionImages = p.section_images || {};
+  ['problem', 'process', 'outcome', 'credits'].forEach((key) => {
+    const wrap = document.getElementById(`cs-${key}-wrap`);
+    const old = wrap.querySelector('.cs-section-image');
+    if (old) old.remove();
+    if (!sectionImages[key] || wrap.style.display === 'none') return;
+    const img = document.createElement('img');
+    img.className = 'cs-section-image';
+    const entry = sectionImages[key];
+    img.src = resolveImageUrl(typeof entry === 'string' ? entry : entry.src);
+    img.alt = (typeof entry === 'object' && entry.alt) || '';
+    img.loading = 'lazy';
+    wrap.appendChild(img);
+  });
 
   const metaFields = [
     ['role', 'cs-meta-role-wrap', 'cs-meta-role'],
@@ -450,7 +550,7 @@ function setupNav(p) {
     document.body.classList.remove('cs-loaded');
     const params = new URLSearchParams(window.location.search);
     params.set('id', targetId);
-    setTimeout(() => { window.location.href = '?' + params.toString(); }, 180);
+    setTimeout(() => { window.location.replace('?' + params.toString()); }, 180);
   }
 
   if (!p.toggle_id) return;
