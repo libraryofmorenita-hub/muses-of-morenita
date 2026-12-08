@@ -330,6 +330,10 @@ body.cs-round-tags .cs-tag { padding: 4px 11px; border-radius: 999px; }
 .cs-figure:not(.is-wide):not(.is-pair) figcaption { text-align: center; }
 .cs-figure.is-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .cs-figure.is-pair img { aspect-ratio: 4 / 5; object-fit: cover; }
+/* Three across, for a set like a campaign's flyers: whole images, no crop. */
+.cs-figure.is-pair.is-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs-figure.is-pair.is-trio img { aspect-ratio: auto; object-fit: contain; }
+@media (max-width: 640px) { .cs-figure.is-pair.is-trio { grid-template-columns: minmax(0, 1fr); } }
 .cs-story-sources { clear: both; margin-top: 56px; padding-top: 24px; border-top: 0.5px solid var(--gray-light); }
 .cs-story-sources h3 {
   font-size: 10px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
@@ -556,6 +560,7 @@ body.cs-entered .cs-live .cs-phase { animation: cs-rise 600ms var(--ease-out) bo
   html { scroll-behavior: smooth; }
 }
 
+.cs-rail-sigil { display: block; width: 72px; height: 72px; margin: 0 0 20px -4px; }
 .cs-rail-label {
   font-family: var(--font-body); font-size: 10px; font-weight: 500;
   letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-muted);
@@ -578,6 +583,7 @@ body.cs-entered .cs-live .cs-phase { animation: cs-rise 600ms var(--ease-out) bo
 .cs-rail-time { font-family: var(--font-body); font-size: 12px; color: var(--ink-muted); }
 .cs-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; background: var(--night); }
 </style>
+<script src="../shared/sigils/sigils.js"></script>
 </head>
 <body>
 
@@ -849,7 +855,7 @@ function renderStory(blocks) {
         root.appendChild(fig);
       }
     } else if (b.type === 'pair') {
-      const fig = el('div', 'cs-figure is-pair');
+      const fig = el('div', 'cs-figure is-pair' + ((b.images || []).length === 3 ? ' is-trio' : ''));
       (b.images || []).forEach((i) => {
         const f = el('figure');
         f.appendChild(image(i));
@@ -1141,6 +1147,8 @@ function buildRail(p) {
   const rail = document.getElementById('cs-rail');
   if (!rail) return;
   rail.innerHTML = '';
+  const sig = (window.MORENITA_SIGILS || {})[p.id];
+  if (sig) { const im = document.createElement('img'); im.className = 'cs-rail-sigil'; im.src = '../shared/sigils/' + sig + '.svg'; im.alt = ''; im.width = 72; im.height = 72; rail.appendChild(im); }
   const story = document.getElementById('cs-story');
   const heads = story ? [...story.querySelectorAll(':scope > h2')] : [];
   // Workshop projects: the live sections join the list.
