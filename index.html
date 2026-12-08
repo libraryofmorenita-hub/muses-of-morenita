@@ -624,6 +624,45 @@ body { padding-top: 52px; }
   margin-top: 10px;
 }
 
+
+/* ── The Workshop: active builds people can watch and join ── */
+.workshop { background: var(--sky-tint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 48px 48px 56px; }
+.workshop[hidden] { display: none !important; }
+.workshop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 28px; }
+.workshop-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; color: var(--ink); margin: 0; }
+.workshop-intro { font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: var(--ink-soft); max-width: 46ch; margin: 0; }
+.workshop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.ws-card { display: flex; flex-direction: column; gap: 14px; padding: 24px 22px 22px; background: var(--paper); color: var(--ink); text-decoration: none; min-width: 0; transition: background var(--dur-quick) var(--ease-standard); }
+.ws-card:hover { background: var(--sun-tint); }
+.ws-card:focus-visible { outline: var(--focus-width) solid var(--sky-ink); outline-offset: -4px; }
+.ws-pulse-row { display: flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 11px; color: var(--ink-muted); }
+.ws-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--rule); flex: none; position: relative; }
+.ws-dot.is-fresh { background: var(--sun); box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.ws-dot.is-fresh::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 2px solid var(--sun); opacity: 0; animation: ws-ping 2.4s var(--ease-out) infinite; }
+@keyframes ws-ping { 0% { transform: scale(.6); opacity: .9; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+.ws-name { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.1; margin: 0; text-wrap: balance; }
+.ws-deck { font-family: var(--font-body); font-size: 13px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+.ws-line { display: flex; gap: 3px; }
+.ws-seg { flex: 1; height: 6px; background: var(--rule); position: relative; overflow: hidden; }
+.ws-seg::before { content: ""; position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; transition: transform 520ms var(--ease-out); transition-delay: calc(var(--i) * 140ms); }
+.ws-seg.is-done::before { background: var(--ink); }
+.ws-seg.is-active::before { background: var(--sun); }
+.workshop.is-in .ws-seg.is-done::before, .workshop.is-in .ws-seg.is-active::before { transform: scaleX(1); }
+.ws-phase { font-family: var(--font-body); font-size: 12px; line-height: 1.45; color: var(--ink); margin-top: -6px; }
+.ws-phase b { font-weight: 600; }
+.ws-now { font-family: var(--font-body); font-size: 13px; line-height: 1.55; color: var(--ink-body); margin: 0; border-left: 3px solid var(--sun); padding-left: 10px; }
+.ws-foot { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; font-family: var(--font-body); font-size: 12px; }
+.ws-follow { font-weight: 600; color: var(--ink); background-image: linear-gradient(var(--sun), var(--sun)); background-size: 100% var(--underline); background-position: 0 100%; background-repeat: no-repeat; }
+.ws-asks { color: var(--sky-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .ws-dot.is-fresh::after { animation: none; }
+  .ws-seg::before { transition: none; transform: scaleX(1); }
+}
+@media (max-width: 640px) {
+  .workshop { padding: 36px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+  .workshop-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Section divider strip */
 .divider-strip {
   background: var(--sun);
@@ -2118,6 +2157,15 @@ body { padding-top: 52px; }
     </div>
   </div>
 
+  <!-- The Workshop: active builds, filled from public.workshop -->
+  <section class="workshop" id="workshop" hidden aria-labelledby="workshop-title">
+    <div class="workshop-head">
+      <h2 class="workshop-title" id="workshop-title">On the bench now</h2>
+      <p class="workshop-intro">The builds in progress, phase by phase. Follow one, and step in where it asks for help.</p>
+    </div>
+    <div class="workshop-grid" id="workshop-grid"></div>
+  </section>
+
   <!-- Section divider strip -->
   <div class="divider-strip">
     <span>More Stories</span>
@@ -3546,6 +3594,67 @@ async function loadHomeArchive() {
   }).join('');
 }
 
+
+// Home page: the Workshop (active builds)
+function daysAgo(dateStr) {
+  if (!dateStr) return null;
+  const [y, m, d] = String(dateStr).slice(0, 10).split('-').map(Number);
+  const then = new Date(y, m - 1, d);
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  return Math.round((now - then) / 86400000);
+}
+function updatedLabel(n) {
+  if (n === null) return 'Starting soon';
+  if (n <= 0) return 'Updated today';
+  if (n === 1) return 'Updated yesterday';
+  if (n < 30) return 'Updated ' + n + ' days ago';
+  const mo = Math.round(n / 30);
+  return 'Updated ' + mo + (mo === 1 ? ' month ago' : ' months ago');
+}
+async function loadWorkshop() {
+  const band = document.getElementById('workshop');
+  const grid = document.getElementById('workshop-grid');
+  if (!band || !grid) return;
+  try {
+    const [w, u] = await Promise.all([
+      sb.from('workshop').select('*').order('sort_order'),
+      sb.from('workshop_updates').select('project_id, posted_on').order('posted_on', { ascending: false })
+    ]);
+    if (w.error || !w.data || !w.data.length) return;
+    const latest = {};
+    (u.data || []).forEach(r => { if (!latest[r.project_id]) latest[r.project_id] = r.posted_on; });
+    grid.innerHTML = w.data.map(p => {
+      const phases = Array.isArray(p.phases) ? p.phases : [];
+      const activeIdx = phases.findIndex(ph => ph.status === 'active');
+      const cur = activeIdx >= 0 ? activeIdx : Math.max(0, (p.current_phase || 1) - 1);
+      const n = daysAgo(latest[p.project_id]);
+      const fresh = n !== null && n <= 14;
+      const segs = phases.map((ph, i) =>
+        `<span class="ws-seg is-${ph.status === 'done' ? 'done' : ph.status === 'active' ? 'active' : 'planned'}" style="--i:${i}"></span>`).join('');
+      const asks = Array.isArray(p.asks) ? p.asks.length : 0;
+      const phaseName = phases[cur] ? phases[cur].title : '';
+      return `<a class="ws-card" href="case-study/?id=${esc(p.project_id)}&from=inventor">
+        <div class="ws-pulse-row"><span class="ws-dot${fresh ? ' is-fresh' : ''}" aria-hidden="true"></span>${esc(updatedLabel(n))}</div>
+        <h3 class="ws-name">${esc(p.title)}</h3>
+        <p class="ws-deck">${esc(p.deck || '')}</p>
+        <div class="ws-line" role="img" aria-label="Phase ${cur + 1} of ${phases.length}">${segs}</div>
+        <div class="ws-phase">Phase ${cur + 1} of ${phases.length}: <b>${esc(phaseName)}</b></div>
+        ${p.now_text ? `<p class="ws-now">${esc(p.now_text)}</p>` : ''}
+        <div class="ws-foot"><span class="ws-follow">Follow the build</span>${asks ? `<span class="ws-asks">${asks} open ${asks === 1 ? 'ask' : 'asks'}</span>` : ''}</div>
+      </a>`;
+    }).join('');
+    band.hidden = false;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) { band.classList.add('is-in'); io.disconnect(); }
+      }, { threshold: 0.35 });
+      io.observe(band);
+    } else {
+      band.classList.add('is-in');
+    }
+  } catch (e) { /* the Workshop stays hidden if it cannot load */ }
+}
+
 // ─── HASH ROUTING LISTENER ─────────────────────────────
 window.addEventListener('hashchange', () => {
   const route = getRouteFromHash();
@@ -3557,6 +3666,7 @@ document.addEventListener('DOMContentLoaded', () => {
   injectFooters();
   setMastheadDate();
   loadHomeArchive();
+  loadWorkshop();
   const route = getRouteFromHash();
   showPage(route);
   checkJoinAutoReturn();
