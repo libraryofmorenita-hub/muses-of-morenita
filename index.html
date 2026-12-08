@@ -635,6 +635,7 @@ body { padding-top: 52px; }
 .ws-card { display: flex; flex-direction: column; gap: 14px; padding: 24px 22px 22px; background: var(--paper); color: var(--ink); text-decoration: none; min-width: 0; transition: background var(--dur-quick) var(--ease-standard); }
 .ws-card:hover { background: var(--sun-tint); }
 .ws-card:focus-visible { outline: var(--focus-width) solid var(--sky-ink); outline-offset: -4px; }
+.ws-sigil { width: 44px; height: 44px; margin-left: auto; flex: none; }
 .ws-pulse-row { display: flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 11px; color: var(--ink-muted); }
 .ws-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--rule); flex: none; position: relative; }
 .ws-dot.is-fresh { background: var(--sun); box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
@@ -2058,6 +2059,7 @@ body { padding-top: 52px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.min.js"></script>
 <script src="shared/app-shell.js"></script>
+<script src="shared/sigils/sigils.js"></script>
 </head>
 <body>
 
@@ -3633,8 +3635,9 @@ async function loadWorkshop() {
         `<span class="ws-seg is-${ph.status === 'done' ? 'done' : ph.status === 'active' ? 'active' : 'planned'}" style="--i:${i}"></span>`).join('');
       const asks = Array.isArray(p.asks) ? p.asks.length : 0;
       const phaseName = phases[cur] ? phases[cur].title : '';
+      const sig = (window.MORENITA_SIGILS || {})[p.project_id];
       return `<a class="ws-card" href="case-study/?id=${esc(p.project_id)}&from=inventor">
-        <div class="ws-pulse-row"><span class="ws-dot${fresh ? ' is-fresh' : ''}" aria-hidden="true"></span>${esc(updatedLabel(n))}</div>
+        <div class="ws-pulse-row"><span class="ws-dot${fresh ? ' is-fresh' : ''}" aria-hidden="true"></span>${esc(updatedLabel(n))}${sig ? `<img class="ws-sigil" src="shared/sigils/${sig}.svg" alt="" width="44" height="44" loading="lazy">` : ''}</div>
         <h3 class="ws-name">${esc(p.title)}</h3>
         <p class="ws-deck">${esc(p.deck || '')}</p>
         <div class="ws-line" role="img" aria-label="Phase ${cur + 1} of ${phases.length}">${segs}</div>
