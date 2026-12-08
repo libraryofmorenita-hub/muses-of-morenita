@@ -10,5 +10,7 @@ window.MORENITA_SIGILS = {
   '1b774dae-13db-4b3f-ad13-2abd8d067697': 'library',
   '11381b1c-5cec-4a0e-b69b-9d94265ad7a6': 'signals',
   '748b3720-2062-4224-ac01-aceaaf835718': 'muses',
-  '6a2941dc-8a1a-4e69-98d6-482b45900bb3': 'core'
+  '6a2941dc-8a1a-4e69-98d6-482b45900bb3': 'core',
+  'f6229ff2-b5a7-4887-ae16-e283c2f66b0d': 'sol',
+  '1e0d380d-f859-43f6-9795-3d8b406cb436': 'muses'
 };

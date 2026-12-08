@@ -425,6 +425,9 @@ body { padding-top: 52px; }
   justify-content: center;
 }
 .story-thumb-logo img { width: 100%; height: 100%; object-fit: contain; }
+/* Stories without a logo carry their cybersigil, blue on the page white. */
+.story-sigil { background: transparent; display: flex; align-items: center; justify-content: center; }
+.story-sigil img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 
 .story-category {
   font-family: var(--font-body);
@@ -2114,7 +2117,7 @@ body { padding-top: 52px; }
     <!-- Center: Secondary stories -->
     <div class="landing-center">
       <div class="story-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=c4d5c967-09ef-4041-bd65-79e891075b4b&from=inventor'">
-        <div class="img-ph story-thumb"></div>
+        <div class="story-thumb story-sigil" role="img" aria-label="NeuroSect icon"><img src="shared/sigils/neurosect.svg" alt="" width="64" height="64"></div>
         <div>
           <div class="story-category">Biomedical Imaging</div>
           <div class="story-title">Neurosect: Minority Report, Grounded in Engineering</div>
@@ -2123,7 +2126,7 @@ body { padding-top: 52px; }
         </div>
       </div>
       <div class="story-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=6a2941dc-8a1a-4e69-98d6-482b45900bb3&from=engineer'">
-        <div class="img-ph story-thumb"></div>
+        <div class="story-thumb story-sigil" role="img" aria-label="Morenita Technology icon"><img src="shared/sigils/core.svg" alt="" width="64" height="64"></div>
         <div>
           <div class="story-category">Mission</div>
           <div class="story-title">This Is Us: Why Morenita Technology Exists</div>
@@ -2176,19 +2179,19 @@ body { padding-top: 52px; }
   <!-- Below fold: four column grid -->
   <div class="below-fold">
     <div class="below-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=1e0d380d-f859-43f6-9795-3d8b406cb436&from=engineer'">
-      <div class="img-ph below-img">Case Study</div>
+      <div class="below-img story-sigil" role="img" aria-label="Muses of Morenita icon"><img src="shared/sigils/muses.svg" alt="" width="88" height="88"></div>
       <div class="below-category">Collaborator</div>
       <div class="below-title">Meet Madeline Abiera, Film Director</div>
       <div class="below-meta">Amelia-Viktoria Arabe &nbsp;&middot;&nbsp; 4 min read</div>
     </div>
     <div class="below-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=f6229ff2-b5a7-4887-ae16-e283c2f66b0d&from=inventor'">
-      <div class="img-ph below-img">Essay</div>
+      <div class="below-img story-sigil" role="img" aria-label="SOL icon"><img src="shared/sigils/sol.svg" alt="" width="88" height="88"></div>
       <div class="below-category">Essay</div>
       <div class="below-title">Solarpunk &amp; the Babaylan</div>
       <div class="below-meta">Amelia-Viktoria Arabe &nbsp;&middot;&nbsp; 6 min read</div>
     </div>
     <div class="below-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=ca751097-74f1-48ea-a7db-a455387639df&from=inventor'">
-      <div class="img-ph below-img">Engineering</div>
+      <div class="below-img story-sigil" role="img" aria-label="MAXINE icon"><img src="shared/sigils/maxine.svg" alt="" width="88" height="88"></div>
       <div class="below-category">Engineering</div>
       <div class="below-title">MAXINE: An Open-Source Recovery Companion for Hospital Beds</div>
       <div class="below-meta">Amelia-Viktoria Arabe &nbsp;&middot;&nbsp; 7 min read</div>
