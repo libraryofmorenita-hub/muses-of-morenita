@@ -1062,7 +1062,7 @@ async function renderLive(projectId) {
   try {
     const [w, u] = await Promise.all([
       sb.from('workshop').select('*').eq('project_id', projectId).maybeSingle(),
-      sb.from('workshop_updates').select('*').eq('project_id', projectId).order('posted_on', { ascending: false })
+      sb.from('workshop_updates').select('*').eq('project_id', projectId).order('posted_on', { ascending: false }).order('created_at', { ascending: false })
     ]);
     const p = w.data;
     if (w.error || !p) return;
@@ -1128,7 +1128,7 @@ function buildRail(p) {
   const heads = story ? [...story.querySelectorAll(':scope > h2')] : [];
   // Workshop projects: the live sections join the list.
   const live = document.getElementById('cs-live');
-  if (live && !live.hidden) { live.dataset.tocLabel = 'Where it stands'; heads.unshift(live); }
+  if (live && !live.hidden) { live.dataset.tocLabel = 'Build status'; heads.unshift(live); }
   ['cs-asks-wrap', 'cs-log-wrap'].forEach((wid) => {
     const w = document.getElementById(wid);
     if (w && !w.hidden && !document.getElementById('cs-live-after').hidden) heads.push(w);

@@ -631,9 +631,8 @@ body { padding-top: 52px; }
 .workshop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 28px; }
 .workshop-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; color: var(--ink); margin: 0; }
 .workshop-intro { font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: var(--ink-soft); max-width: 46ch; margin: 0; }
-.workshop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: var(--paper); border: 1px solid var(--rule); }
-.ws-card { display: flex; flex-direction: column; gap: 14px; padding: 24px 22px 22px; border-right: 1px solid var(--rule); color: var(--ink); text-decoration: none; min-width: 0; transition: background var(--dur-quick) var(--ease-standard); }
-.ws-card:last-child { border-right: none; }
+.workshop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.ws-card { display: flex; flex-direction: column; gap: 14px; padding: 24px 22px 22px; background: var(--paper); color: var(--ink); text-decoration: none; min-width: 0; transition: background var(--dur-quick) var(--ease-standard); }
 .ws-card:hover { background: var(--sun-tint); }
 .ws-card:focus-visible { outline: var(--focus-width) solid var(--sky-ink); outline-offset: -4px; }
 .ws-pulse-row { display: flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 11px; color: var(--ink-muted); }
@@ -659,16 +658,9 @@ body { padding-top: 52px; }
   .ws-dot.is-fresh::after { animation: none; }
   .ws-seg::before { transition: none; transform: scaleX(1); }
 }
-@media (max-width: 1100px) {
-  .workshop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ws-card:nth-child(2n) { border-right: none; }
-  .ws-card:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
-}
 @media (max-width: 640px) {
   .workshop { padding: 36px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
   .workshop-grid { grid-template-columns: minmax(0, 1fr); }
-  .ws-card { border-right: none; border-bottom: 1px solid var(--rule); }
-  .ws-card:last-child { border-bottom: none; }
 }
 
 /* Section divider strip */
