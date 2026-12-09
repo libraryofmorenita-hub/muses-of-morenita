@@ -428,10 +428,11 @@ body { padding-top: 52px; }
 /* Stories without a logo carry their cybersigil, blue on the page white. */
 .story-sigil { background: transparent; display: flex; align-items: center; justify-content: center; }
 .story-sigil img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.below-img.story-sigil img { height: 50%; }
 .story-photo { background-color: var(--gray-mid); background-size: cover; background-position: center 30%; background-repeat: no-repeat; }
 /* A story card with its picture on top, spanning the card inside its padding. */
 .story-card.is-stacked { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.story-card.is-stacked .story-thumb { height: auto; aspect-ratio: 16 / 9; width: 100%; }
+.story-card.is-stacked .story-thumb { height: 240px; width: 100%; }
 
 .story-category {
   font-family: var(--font-body);
@@ -700,7 +701,7 @@ body { padding-top: 52px; }
 
 .below-card:last-child { border-right: none; }
 
-.below-img { height: 120px; margin-bottom: 12px; }
+.below-img { height: 240px; margin-bottom: 12px; } /* every story picture on the home page stands as tall as the ARNOLD lead */
 
 .below-category {
   font-family: var(--font-body);
