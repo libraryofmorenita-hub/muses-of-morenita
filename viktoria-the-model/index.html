@@ -60,7 +60,7 @@ a { color: inherit; }
 .bar-right { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 28px); }
 
 /* ── Opening ─────────────────────────────────────────── */
-.open {
+section.open {
   min-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -74,15 +74,15 @@ a { color: inherit; }
   object-fit: cover; object-position: 50% 20%;
 }
 .open-text { padding-bottom: 2vh; }
-.open h1 {
+section.open h1 {
   font-family: var(--serif); font-weight: 400;
   font-size: clamp(64px, 11vw, 176px);
   line-height: .86; letter-spacing: -.02em;
   margin-bottom: 28px;
 }
-.open h1 span { display: block; padding-left: .5em; }
-.open p { max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px); }
-.open p + p { margin-top: 10px; color: var(--graphite); }
+section.open h1 span { display: block; padding-left: .5em; }
+section.open p { max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px); }
+section.open p + p { margin-top: 10px; color: var(--graphite); }
 .open-jump { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 36px; font-size: 15px; }
 .open-jump { align-items: center; }
 .open-jump a { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
@@ -114,9 +114,9 @@ a { color: inherit; }
   .loupe-note { animation: none; opacity: 1; }
 }
 @media (max-width: 820px) {
-  .open { grid-template-columns: 1fr; align-items: start; padding-top: 16px; }
+  section.open { grid-template-columns: 1fr; align-items: start; padding-top: 16px; }
   .open-photo img { max-height: 72svh; }
-  .open h1 span { padding-left: .35em; }
+  section.open h1 span { padding-left: .35em; }
 }
 
 /* ── Endpapers (paintings) ───────────────────────────── */
@@ -314,8 +314,8 @@ footer a { text-decoration: none; border-bottom: 1px solid currentColor; }
   grid-template-rows: 1fr auto;
 }
 .viewer.open { display: grid; }
-.viewer-stage { display: flex; align-items: center; justify-content: center; padding: 56px 64px 8px; min-height: 0; }
-.viewer-stage img, .viewer-stage video { width: auto; max-width: 100%; max-height: calc(100svh - 140px); object-fit: contain; }
+.viewer-stage { display: flex; align-items: center; justify-content: center; padding: 52px 72px 0; min-height: 0; }
+.viewer-stage img, .viewer-stage video { width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 124px); object-fit: contain; }
 .viewer-cap { display: flex; justify-content: space-between; gap: 16px; padding: 14px 24px 22px; font-size: 14px; color: #BDB6AF; }
 .viewer-cap b { color: #F3F1EE; font-weight: 500; }
 .viewer button {
