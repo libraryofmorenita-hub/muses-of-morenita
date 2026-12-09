@@ -429,6 +429,9 @@ body { padding-top: 52px; }
 .story-sigil { background: transparent; display: flex; align-items: center; justify-content: center; }
 .story-sigil img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .story-photo { background-color: var(--gray-mid); background-size: cover; background-position: center 30%; background-repeat: no-repeat; }
+/* A story card with its picture on top, spanning the card inside its padding. */
+.story-card.is-stacked { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.story-card.is-stacked .story-thumb { height: auto; aspect-ratio: 16 / 9; width: 100%; }
 
 .story-category {
   font-family: var(--font-body);
@@ -2117,7 +2120,7 @@ body { padding-top: 52px; }
 
     <!-- Center: Secondary stories -->
     <div class="landing-center">
-      <div class="story-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=c4d5c967-09ef-4041-bd65-79e891075b4b&from=inventor'">
+      <div class="story-card is-stacked" style="cursor:pointer;" onclick="window.location.href='case-study/?id=c4d5c967-09ef-4041-bd65-79e891075b4b&from=inventor'">
         <div class="story-thumb story-photo" role="img" aria-label="Amelia's drawing of the NeuroSect chamber" style="background-image:url('stories/neurosect/hero.jpg');background-position:48% 62%"></div>
         <div>
           <div class="story-category">Biomedical Imaging</div>
