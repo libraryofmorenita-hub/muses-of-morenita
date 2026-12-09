@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Amelia Arabe, Engineer | Morenita Technology</title>
+<meta name="description" content="Amelia Arabe, electrical engineer and founder of Morenita Technology. Biomedical devices, field robotics, materials research and software, story by story.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpolygon%20fill%3D%22%230a6aa1%22%20points%3D%2216.00%2C2.00%2018.30%2C10.46%2025.90%2C6.10%2021.54%2C13.70%2030.00%2C16.00%2021.54%2C18.30%2025.90%2C25.90%2018.30%2C21.54%2016.00%2C30.00%2013.70%2C21.54%206.10%2C25.90%2010.46%2C18.30%202.00%2C16.00%2010.46%2C13.70%206.10%2C6.10%2013.70%2C10.46%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.min.js"></script>
+<script src="../shared/app-shell.js"></script>
+<script src="../shared/sigils/sigils.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink-body); font-family: var(--font-body); font-weight: 300; font-size: 15px; line-height: 1.6; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: var(--focus-width) solid var(--sky-ink); outline-offset: 3px; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+
+/* Masthead: the studio, then the person */
+.mast { position: sticky; top: 0; z-index: 10; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
+.mast .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+.mast-name { font-family: var(--font-display); font-size: 19px; font-weight: 400; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mast-name .slash { color: var(--sky-ink); margin: 0 6px; }
+.mast-name .studio { color: var(--ink-soft); }
+.mast-links { display: flex; gap: 22px; font-size: 13px; flex: none; }
+.mast-links a { text-decoration: none; color: var(--ink-soft); }
+.mast-links a:hover { color: var(--sky-ink); }
+
+/* Opening */
+.open { padding-block: 72px 40px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+.open h1 { font-family: var(--font-display); font-weight: 300; font-size: clamp(52px, 8vw, 104px); line-height: 0.95; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+.open-text { max-width: 46ch; }
+.open-text p { margin: 0 0 18px; font-size: 16px; color: var(--ink-body); }
+.open-facts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--ink-muted); }
+.open-facts a { color: var(--sky-ink); text-decoration: none; border-bottom: 1px solid var(--gold-dim, rgba(10,106,161,.25)); }
+
+/* Sections */
+.sec { padding-block: 40px 24px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ink); padding-top: 14px; margin-bottom: 28px; }
+.sec-head h2 { font-family: var(--font-display); font-weight: 400; font-size: 30px; margin: 0; color: var(--ink); }
+.sec-head span { font-size: 12px; color: var(--ink-muted); }
+
+/* Gallery on a laptop, list on a phone */
+.works { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 40px 28px; }
+.work a { display: block; text-decoration: none; color: inherit; }
+.work-fig { position: relative; aspect-ratio: 4 / 3; background: var(--paper-soft); overflow: hidden; margin: 0 0 14px; }
+.work-fig img.photo { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-settle) var(--ease-out); }
+.work-fig.is-sigil { display: flex; align-items: center; justify-content: center; background: var(--paper-soft); }
+.work-fig.is-sigil img { width: 34%; height: auto; transition: transform var(--dur-settle) var(--ease-out); }
+.work a:hover .work-fig img { transform: scale(1.03); }
+.work-kind { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sky-ink); margin-bottom: 6px; }
+.work-title { font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1.15; color: var(--ink); margin: 0 0 6px; }
+.work a:hover .work-title { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: var(--underline); text-underline-offset: 5px; }
+.work-meta { font-size: 12.5px; color: var(--ink-muted); }
+.work-status { display: inline-block; padding: 1px 8px; background: var(--sky-tint); color: var(--sky-ink); font-size: 11px; margin-right: 8px; }
+.note { color: var(--ink-muted); font-size: 14px; padding: 12px 0 40px; }
+
+/* The other side of her */
+.other { background: var(--night); color: var(--on-night); margin-top: 64px; }
+.other .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding-block: 72px; }
+.other-photo { aspect-ratio: 4 / 5; background: var(--night-soft) center 22% / cover no-repeat; }
+.other h2 { font-family: var(--font-display); font-weight: 300; font-size: clamp(40px, 5vw, 64px); line-height: 1; margin: 0 0 20px; color: #fff; }
+.other p { max-width: 44ch; color: var(--on-night-soft); margin: 0 0 28px; font-size: 16px; }
+.other-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 13px; font-weight: 400; letter-spacing: 0.04em; text-decoration: none; }
+.btn-sun { background: var(--sun); color: var(--ink); }
+.btn-sun:hover { background: var(--sun-soft); }
+.btn-line { border: 1px solid rgba(238,238,238,0.35); color: var(--on-night); }
+.btn-line:hover { border-color: var(--sun); }
+
+footer { padding-block: 32px 48px; font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer a { color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .open { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 48px 24px; }
+  .other .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 48px; }
+  .other-photo { aspect-ratio: 4 / 3; }
+}
+/* iPhone: the gallery becomes a list */
+@media (max-width: 640px) {
+  .wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .mast-links { gap: 14px; }
+  .mast-name .studio, .mast-name .slash { display: none; }
+  .sec-head h2 { font-size: 24px; }
+  .works { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .work a { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .work-fig { aspect-ratio: 1 / 1; margin: 0; }
+  .work-fig.is-sigil img { width: 56%; }
+  .work-title { font-size: 20px; margin-bottom: 2px; }
+  .work-kind { font-size: 9.5px; margin-bottom: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .work-fig img { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mast-name" href="../"><span class="studio">Morenita Technology</span><span class="slash">//</span>Amelia Arabe</a>
+    <nav class="mast-links" aria-label="Portfolio">
+      <a href="#work">Work</a>
+      <a href="#viktoria">Viktoria</a>
+      <a href="../#/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap open" aria-labelledby="name">
+    <h1 id="name">Amelia<br>Arabe</h1>
+    <div class="open-text">
+      <p>Electrical engineer and founder of Morenita Technology. I design biomedical devices, field robots and new materials, and I write the software that holds them together. Every project here has a story, and every story shows how the thing got made.</p>
+      <div class="open-facts">
+        <span>Computer and electrical engineering, Loyola University Maryland</span>
+        <span>Los Angeles</span>
+        <a href="mailto:amelia.viktoria.arabe@gmail.com">amelia.viktoria.arabe@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="work">
+    <section class="wrap sec" aria-labelledby="hw-title">
+      <div class="sec-head"><h2 id="hw-title">Hardware and research</h2><span id="hw-count"></span></div>
+      <ul class="works" id="hw"></ul>
+    </section>
+    <section class="wrap sec" aria-labelledby="sw-title">
+      <div class="sec-head"><h2 id="sw-title">Software and stories</h2><span id="sw-count"></span></div>
+      <ul class="works" id="sw"></ul>
+    </section>
+    <p class="wrap note" id="note">Loading the work.</p>
+  </div>
+
+  <section class="other" id="viktoria" aria-labelledby="vik-title">
+    <div class="wrap">
+      <div class="other-photo" role="img" aria-label="Viktoria Arabe on a runway with her cello" style="background-image:url('../amelia/media/runway-cello.jpg')"></div>
+      <div>
+        <h2 id="vik-title">Viktoria Arabe</h2>
+        <p>The other half of the same person. Under her middle name, Amelia works as a commercial, print and fit model in Los Angeles, walks runways and plays cello on stage.</p>
+        <div class="other-links">
+          <a class="btn btn-sun" id="vik-story" href="../case-study/?id=01dbcebf-d834-4db2-b789-d98fdbc82561&amp;from=cellist">Read her story</a>
+          <a class="btn btn-line" href="../amelia/">See the modeling book</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <span>Morenita Technology, Los Angeles</span>
+    <a href="../#/about">About Morenita Technology</a>
+  </footer>
+</main>
+
+<script>
+// Projects and stories come straight from the site database, so a new story
+// shows up here the moment it is published. Inventions and software keep the
+// order set in the archive.
+const SECTIONS = [
+  { list: 'hw', count: 'hw-count', toggle: '44c21764-b0fb-4849-a428-154196cc98a0', from: 'inventor' },
+  { list: 'sw', count: 'sw-count', toggle: '9fb36c79-d525-4bda-ab69-c8bdc8da9cbf', from: 'engineer' },
+];
+const SIGILS = window.MORENITA_SIGILS || {};
+
+function imgSrc(u) { return /^https?:\/\//.test(u) ? u : '../' + u; }
+
+function card(p, from) {
+  const sig = SIGILS[p.id];
+  const fig = p.image_url
+    ? `<div class="work-fig"><img class="photo" src="${esc(imgSrc(p.image_url))}" alt="" loading="lazy" data-sigil="${esc(sig || 'core')}"></div>`
+    : `<div class="work-fig is-sigil"><img src="../shared/sigils/${esc(sig || 'core')}.svg" alt="" loading="lazy"></div>`;
+  const meta = [p.status ? `<span class="work-status">${esc(p.status)}</span>` : '', p.year ? esc(p.year) : ''].join('');
+  return `<li class="work"><a href="../case-study/?id=${encodeURIComponent(p.id)}&amp;from=${from}">${fig}<div>
+    <div class="work-kind">${esc(p.category || '')}</div>
+    <h3 class="work-title">${esc(p.title)}</h3>
+    ${meta ? `<div class="work-meta">${meta}</div>` : ''}
+  </div></a></li>`;
+}
+
+(async function load() {
+  const note = document.getElementById('note');
+  const { data, error } = await sb.from('projects')
+    .select('id,title,category,image_url,status,year,toggle_id,sort_order,display_mode')
+    .in('toggle_id', SECTIONS.map((s) => s.toggle))
+    .eq('display_mode', 'case-study')
+    .order('sort_order');
+  if (error || !data) { note.textContent = 'The work could not load right now. Refresh the page to try again.'; return; }
+  let total = 0;
+  SECTIONS.forEach((s) => {
+    const rows = data.filter((p) => p.toggle_id === s.toggle);
+    total += rows.length;
+    document.getElementById(s.list).innerHTML = rows.map((p) => card(p, s.from)).join('');
+    document.getElementById(s.count).textContent = rows.length + (rows.length === 1 ? ' piece' : ' pieces');
+  });
+  // A photo that fails to load falls back to the project's sigil.
+  document.querySelectorAll('.work-fig img.photo').forEach((img) => img.addEventListener('error', () => {
+    const fig = img.parentElement; fig.classList.add('is-sigil');
+    fig.innerHTML = '<img src="../shared/sigils/' + img.dataset.sigil + '.svg" alt="">';
+  }, { once: true }));
+  note.hidden = total > 0;
+  if (!total) note.textContent = 'New work is on the way.';
+})();
+</script>
+</body>
+</html>
