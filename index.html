@@ -704,6 +704,13 @@ body { padding-top: 52px; }
 .below-card:last-child { border-right: none; }
 
 .below-img { height: 120px; margin-bottom: 12px; }
+/* More Stories: pictures rest in black and white; their color returns when a
+   reader points at, focuses or taps the card. Featured stories stay in color. */
+.below-img { filter: grayscale(1); transition: filter 400ms ease; }
+.below-card:hover .below-img,
+.below-card:focus-within .below-img,
+.below-card:active .below-img { filter: none; }
+@media (prefers-reduced-motion: reduce) { .below-img { transition: none; } }
 
 .below-category {
   font-family: var(--font-body);
