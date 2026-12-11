@@ -434,7 +434,11 @@ body { padding-top: 52px; }
 .story-card.is-stacked .story-thumb { height: 240px; width: 100%; } /* the ARNOLD lead height */
 .story-card.is-stacked .story-sigil img, .story-card.is-stacked .story-thumb-logo img { height: 50%; width: auto; }
 /* Cover-photo cards follow ARNOLD: label, then picture, then the words. */
-.story-card.is-stacked > .story-category { margin-bottom: -4px; letter-spacing: 0.2em; }
+.story-card.is-stacked > .story-category { margin-bottom: 0; letter-spacing: 0.2em; }
+/* Line the stacked card up with the ARNOLD lead: same top padding, same space
+   under the label, so both labels and both pictures share one top edge. */
+.story-card.is-stacked { padding-top: 36px; gap: 0; }
+.story-card.is-stacked > .story-thumb { margin: 14px 0 20px; }
 
 .story-category {
   font-family: var(--font-body);
@@ -1962,6 +1966,7 @@ body { padding-top: 52px; }
   .landing-left { border-right: none; padding: 24px 20px; }
   .landing-center { border-right: none; }
   .story-card { grid-template-columns: 80px 1fr; padding: 16px 20px; }
+  .story-card.is-stacked { padding-top: 24px; }
   .landing-sidebar { padding: 20px; }
 
   .below-fold { grid-template-columns: 1fr 1fr; }
@@ -2140,7 +2145,7 @@ body { padding-top: 52px; }
         </div>
       </div>
       <div class="story-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=6a2941dc-8a1a-4e69-98d6-482b45900bb3&from=engineer'">
-        <div class="story-thumb story-sigil" role="img" aria-label="Morenita Technology icon"><img src="shared/sigils/core.svg" alt="" width="64" height="64"></div>
+        <div class="story-thumb story-photo" role="img" aria-label="The studio bench from above: notebooks, multimeter, solder and sensor boards" style="background-image:url('stories/us/bench-team.jpg');background-position:55% center"></div>
         <div>
           <div class="story-category">Mission</div>
           <div class="story-title">This Is Us: Why Morenita Technology Exists</div>
