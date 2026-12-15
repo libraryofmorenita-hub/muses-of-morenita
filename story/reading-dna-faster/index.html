@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading DNA Faster: FPGAs and the Alignment Problem | Morenita Technology</title>
+<meta name="description" content="Why lining up DNA strains ordinary processors, how FPGAs speed it up, and a follow-up that asks whether alignment can run on a few watts beside a portable sequencer.">
+<link rel="canonical" href="https://libraryofmorenita-hub.github.io/muses-of-morenita/story/reading-dna-faster/">
+<meta property="og:site_name" content="Morenita Technology">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reading DNA Faster: FPGAs and the Alignment Problem">
+<meta property="og:description" content="Why lining up DNA strains ordinary processors, how FPGAs speed it up, and a follow-up that asks whether alignment can run on a few watts beside a portable sequencer.">
+<meta property="og:url" content="https://libraryofmorenita-hub.github.io/muses-of-morenita/story/reading-dna-faster/">
+<meta property="og:image" content="https://libraryofmorenita-hub.github.io/muses-of-morenita/stories/us/bench-team-card.jpg">
+<meta property="article:author" content="Amelia-Viktoria Arabe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reading DNA Faster: FPGAs and the Alignment Problem">
+<meta name="twitter:description" content="Why lining up DNA strains ordinary processors, how FPGAs speed it up, and a follow-up that asks whether alignment can run on a few watts beside a portable sequencer.">
+<meta name="twitter:image" content="https://libraryofmorenita-hub.github.io/muses-of-morenita/stories/us/bench-team-card.jpg">
+<meta name="author" content="Amelia-Viktoria Arabe">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Reading DNA Faster: FPGAs and the Alignment Problem", "description": "Why lining up DNA strains ordinary processors, how FPGAs speed it up, and a follow-up that asks whether alignment can run on a few watts beside a portable sequencer.", "image": "https://libraryofmorenita-hub.github.io/muses-of-morenita/stories/us/bench-team-card.jpg", "url": "https://libraryofmorenita-hub.github.io/muses-of-morenita/story/reading-dna-faster/", "author": {"@type": "Person", "name": "Amelia-Viktoria Arabe", "url": "https://libraryofmorenita-hub.github.io/muses-of-morenita/amelia-the-engineer/"}, "publisher": {"@type": "Organization", "name": "Morenita Technology", "url": "https://libraryofmorenita-hub.github.io/muses-of-morenita/"}}</script>
+<script>location.replace("https://libraryofmorenita-hub.github.io/muses-of-morenita/case-study/?id=5d9af266-abd1-4ed5-b372-b57f574b69ea" + location.hash);</script>
+<style>
+body { margin: 0; background: #faf8f4; color: #1f1b17; font: 17px/1.65 Georgia, "Times New Roman", serif; }
+main { max-width: 680px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-left, 0px)) 80px; }
+.cat { font: 12px/1.4 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #6a5f55; }
+h1 { font-weight: 400; font-size: 2.1rem; line-height: 1.15; margin: .4em 0 .3em; text-wrap: balance; }
+.deck { font-size: 1.1rem; color: #4a423b; }
+.meta { font: 13px/1.5 system-ui, sans-serif; color: #6a5f55; margin-bottom: 2em; }
+img { max-width: 100%; height: auto; display: block; }
+figure { margin: 1.6em 0; } figcaption { font: 13px/1.5 system-ui, sans-serif; color: #6a5f55; margin-top: .4em; }
+table { border-collapse: collapse; width: 100%; font: 14px/1.5 system-ui, sans-serif; display: block; overflow-x: auto; }
+th, td { border-bottom: 1px solid #ddd5cb; padding: 6px 10px; text-align: left; }
+.go { display: inline-block; margin: 1em 0 2em; font: 14px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<main>
+<div class="cat">Hardware Acceleration · Bioinformatics</div>
+<h1>Reading DNA Faster: FPGAs and the Alignment Problem</h1>
+<p class="deck">Why lining up DNA strains ordinary processors, how FPGAs speed it up, and a follow-up that asks whether alignment can run on a few watts beside a portable sequencer.</p>
+<p class="meta">Amelia-Viktoria Arabe · Researcher · 2026</p>
+<a class="go" href="https://libraryofmorenita-hub.github.io/muses-of-morenita/case-study/?id=5d9af266-abd1-4ed5-b372-b57f574b69ea">Read the full story with photos</a>
+
+<h2>The problem</h2>
+<p>A sequencer never reads a genome in one piece. It reads millions of fragments, and software has to line each one up against a reference, letter by letter, allowing for the mismatches and gaps that make every person different. That step is alignment, and a human genome holds about three billion letters to line up against.</p>
+<p>Alignment comes in two kinds. Global alignment matches two sequences end to end. Local alignment hunts for the stretches that match best and ignores the rest. Both sit underneath genetic diagnosis, targeted therapy, and the study of how species are related.</p>
+<h2>The grid</h2>
+<p>In 1981 Temple Smith and Michael Waterman published the method that still defines local alignment. Write one sequence across the top of a grid and the other down the side. Each cell takes the best of three moves: step diagonally for a match or a mismatch, or step right or down for a gap. When the grid is full, the best score marks the best match, and a trace back through the grid spells it out.</p>
+<p>The cost grows with the product of the two lengths. Two reads of 10,000 letters make a grid of 100 million cells. A processor walks that grid a few cells at a time.</p>
+<p>The grid hides a gift for hardware. Every cell depends only on its neighbors to the left, above and diagonally above, so all the cells along one anti-diagonal can compute at the same moment. A chip can line up a row of small processing elements and pass scores down the row like a bucket brigade. Engineers call that a systolic array.</p>
+<h2>Why an FPGA</h2>
+<p>A field-programmable gate array is a chip you wire with code. Code turns it into the exact circuit an algorithm needs, with every part of that circuit working at once.</p>
+<ul><li><strong>Parallel by nature.</strong> Hundreds of processing elements fill the anti-diagonals of the grid at once.</li><li><strong>Memory beside the logic.</strong> Block RAM keeps sequences and scores next to the arithmetic, and DSP slices handle the adds and compares.</li><li><strong>Energy per answer.</strong> An FPGA finishes the same alignment on a fraction of the power a general processor needs.</li><li><strong>Rewritable.</strong> When a better algorithm arrives, the same chip takes the new design.</li></ul>
+<h2>What the field shows</h2>
+<p>In 2012 Xinyu Guo, Hong Wang and Vijay Devabhaktuni built BLAST, the most widely used search tool in biology, as a systolic array on a Xilinx Virtex-5 FPGA running at 136 MHz. For a 3,000-letter query, it beat the software version on every variant:</p>
+<table><thead><tr><th>BLAST variant</th><th>Software (ms)</th><th>FPGA (ms)</th><th>Speedup</th></tr></thead><tbody><tr><td>BLASTp</td><td>25,132</td><td>1,490</td><td>17×</td></tr><tr><td>BLASTx</td><td>18,875</td><td>1,331</td><td>14×</td></tr><tr><td>TBLASTn</td><td>20,328</td><td>436</td><td>47×</td></tr><tr><td>TBLASTx</td><td>37,500</td><td>536</td><td>70×</td></tr></tbody></table>
+<p>The gap widened as queries grew. TBLASTx ran 25 times faster at 128 letters and 70 times faster at 3,000. Today FPGAs run clinical genomics at scale: Illumina reports that its FPGA-based DRAGEN platform analyzes a full human genome, sequenced 30 times over, in under five minutes on the instrument.</p>
+<h2>The Loyola study</h2>
+<p>At Loyola University Maryland, Amelia-Viktoria Arabe and Misgana Yosief took on this problem for an FPGA design course. They studied the published designs, from Smith-Waterman accelerators to Guo&#x27;s BLAST array, and presented the case for FPGAs: parallel processing, low latency, energy efficiency, and results fast enough for a clinic. The study built no hardware. It left Amelia with one question she kept coming back to.</p>
+<h2>The next question: alignment at the edge</h2>
+<p>Nanopore sequencers now fit in a hand and read DNA strands tens of thousands of letters long, in a clinic or out in the field. The alignment still runs on servers far from the patient. Amelia&#x27;s follow-up asks whether a small, low-power FPGA can align long reads fast enough, on little enough energy, to sit beside the sequencer itself.</p>
+<p>The plan ports the wavefront alignment algorithm, published in 2020, to a Kria-class FPGA board. Wavefront alignment computes only the cells that can lead to the best answer, which makes it fast on long, similar reads. The benchmark is minimap2, the standard aligner for long reads, and the measure that matters is energy per read.</p>
+<p>The first phase ran in software in November 2026 and found the limit that matters on a small chip: memory. A score-only, adaptive version of the algorithm needed about 20 KB of on-chip memory per aligner at every read length tested. The exact version needed 1.66 MB at 20,000 letters. Both gave identical scores on all 804 test pairs. Those reads were simulated, so real nanopore data comes next.</p>
+<ol><li><strong>Real data.</strong> Run the same tests on real nanopore reads from E. coli.</li><li><strong>The core.</strong> Build the score-only aligner in high-level synthesis on a Kria KV260, with the trace back on the board&#x27;s ARM cores.</li><li><strong>Energy.</strong> Measure joules per read against minimap2 on a laptop.</li><li><strong>The network.</strong> Compare the energy to align on the device with the energy to send raw reads over 5G to a nearby edge server.</li></ol>
+<h2>Sources</h2><ol><li><a href="https://pubmed.ncbi.nlm.nih.gov/7265238/">Smith and Waterman, Identification of common molecular subsequences, Journal of Molecular Biology, 1981</a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4417556/">Guo, Wang and Devabhaktuni, A systolic array-based FPGA parallel architecture for the BLAST algorithm, 2012</a></li><li><a href="https://arxiv.org/abs/2002.02394v1">Salamat and Rosing, FPGA acceleration of sequence alignment: a survey, 2020</a></li><li><a href="https://www.illumina.com/science/genomics-research/articles/secondary-analysis-at-scale.html">Inside DRAGEN and what enables efficient secondary analysis at scale (Illumina)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8355039">Marco-Sola et al., Fast gap-affine pairwise alignment using the wavefront algorithm, Bioinformatics, 2020</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/29750242/">Li, Minimap2: pairwise alignment for nucleotide sequences, Bioinformatics, 2018</a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10316692/">Shih et al., Efficient real-time selective genome sequencing on resource-constrained devices, 2023</a></li></ol>
+<p><a class="go" href="https://libraryofmorenita-hub.github.io/muses-of-morenita/case-study/?id=5d9af266-abd1-4ed5-b372-b57f574b69ea">Open the full story</a> · <a href="https://libraryofmorenita-hub.github.io/muses-of-morenita/">Morenita Technology</a></p>
+</main>
+</body>
+</html>

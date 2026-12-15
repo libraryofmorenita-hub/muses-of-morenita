@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morenita Signals: Finding the Links Across Art Forms | Morenita Technology</title>
+<meta name="description" content="A recommendation engine that connects books, artworks and music across cultures, with a live explorer that shows why every link exists.">
+<link rel="canonical" href="https://libraryofmorenita-hub.github.io/muses-of-morenita/story/morenita-signals/">
+<meta property="og:site_name" content="Morenita Technology">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Morenita Signals: Finding the Links Across Art Forms">
+<meta property="og:description" content="A recommendation engine that connects books, artworks and music across cultures, with a live explorer that shows why every link exists.">
+<meta property="og:url" content="https://libraryofmorenita-hub.github.io/muses-of-morenita/story/morenita-signals/">
+<meta property="og:image" content="https://libraryofmorenita-hub.github.io/muses-of-morenita/stories/us/bench-team-card.jpg">
+<meta property="article:author" content="Amelia-Viktoria Arabe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Morenita Signals: Finding the Links Across Art Forms">
+<meta name="twitter:description" content="A recommendation engine that connects books, artworks and music across cultures, with a live explorer that shows why every link exists.">
+<meta name="twitter:image" content="https://libraryofmorenita-hub.github.io/muses-of-morenita/stories/us/bench-team-card.jpg">
+<meta name="author" content="Amelia-Viktoria Arabe">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Morenita Signals: Finding the Links Across Art Forms", "description": "A recommendation engine that connects books, artworks and music across cultures, with a live explorer that shows why every link exists.", "image": "https://libraryofmorenita-hub.github.io/muses-of-morenita/stories/us/bench-team-card.jpg", "url": "https://libraryofmorenita-hub.github.io/muses-of-morenita/story/morenita-signals/", "author": {"@type": "Person", "name": "Amelia-Viktoria Arabe", "url": "https://libraryofmorenita-hub.github.io/muses-of-morenita/amelia-the-engineer/"}, "publisher": {"@type": "Organization", "name": "Morenita Technology", "url": "https://libraryofmorenita-hub.github.io/muses-of-morenita/"}}</script>
+<script>location.replace("https://libraryofmorenita-hub.github.io/muses-of-morenita/case-study/?id=11381b1c-5cec-4a0e-b69b-9d94265ad7a6" + location.hash);</script>
+<style>
+body { margin: 0; background: #faf8f4; color: #1f1b17; font: 17px/1.65 Georgia, "Times New Roman", serif; }
+main { max-width: 680px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-left, 0px)) 80px; }
+.cat { font: 12px/1.4 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #6a5f55; }
+h1 { font-weight: 400; font-size: 2.1rem; line-height: 1.15; margin: .4em 0 .3em; text-wrap: balance; }
+.deck { font-size: 1.1rem; color: #4a423b; }
+.meta { font: 13px/1.5 system-ui, sans-serif; color: #6a5f55; margin-bottom: 2em; }
+img { max-width: 100%; height: auto; display: block; }
+figure { margin: 1.6em 0; } figcaption { font: 13px/1.5 system-ui, sans-serif; color: #6a5f55; margin-top: .4em; }
+table { border-collapse: collapse; width: 100%; font: 14px/1.5 system-ui, sans-serif; display: block; overflow-x: auto; }
+th, td { border-bottom: 1px solid #ddd5cb; padding: 6px 10px; text-align: left; }
+.go { display: inline-block; margin: 1em 0 2em; font: 14px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<main>
+<div class="cat">Machine Learning · Recommendation</div>
+<h1>Morenita Signals: Finding the Links Across Art Forms</h1>
+<p class="deck">A recommendation engine that connects books, artworks and music across cultures, with a live explorer that shows why every link exists.</p>
+<p class="meta">Amelia-Viktoria Arabe · Founder and lead engineer · 2026</p>
+<a class="go" href="https://libraryofmorenita-hub.github.io/muses-of-morenita/case-study/?id=11381b1c-5cec-4a0e-b69b-9d94265ad7a6">Read the full story with photos</a>
+
+<h2>What Signals does</h2>
+<p>Signals maps the relationships between creative works across art forms. Search a book, an artwork or a musician, and it shows you the works that share its ideas, even when they sit in another medium, another culture or another century. It exists to power the learning paths in Library of Morenita.</p>
+<p><a href="https://libraryofmorenita-hub.github.io/morenitaSignals/">Try the explorer live</a>. It opens on a map of all 6,796 works, placed by meaning.</p>
+<h2>The data</h2>
+<p>Signals collects from three open APIs and joins them into one table, each work tagged with its art form and its collection.</p>
+<table><thead><tr><th>Source</th><th>Works</th></tr></thead><tbody><tr><td>Open Library (books)</td><td>3,130</td></tr><tr><td>The Met Museum (artworks)</td><td>1,058</td></tr><tr><td>MusicBrainz (musicians and recordings)</td><td>2,608</td></tr><tr><td>Total, from 20 collections</td><td>6,796</td></tr></tbody></table>
+<h2>How it finds a link</h2>
+<p>Every work carries subject tags. Signals drops the tags that describe a book&#x27;s form, like Fiction or Biography, and keeps the ones that describe its ideas. It weighs them with TF-IDF so rare, specific tags count more than common ones, and ranks matches by cosine similarity.</p>
+<p>A second method reads meaning. A sentence-transformer turns each work&#x27;s description into an embedding, so two works can match even when they share no tags. The default blends both.</p>
+<ul><li><strong>Recommend</strong> returns the closest works overall.</li><li><strong>Bridges</strong> returns the closest works from a different collection or art form: the links Signals exists to find.</li><li>Every result lists the subjects the two works share, so you can see why it matched.</li></ul>
+<h2>How we know it works</h2>
+<p>A scorecard grades each method three ways: hand-written probes (Blues People should bridge to blues and jazz musicians), coverage (the share of works with at least one strong bridge) and diversity (the share of bridges that cross into another collection).</p>
+<table><thead><tr><th>Method</th><th>Probes passed</th><th>Coverage</th><th>Diversity</th></tr></thead><tbody><tr><td>Shared tags</td><td>8 of 14</td><td>58%</td><td>84%</td></tr><tr><td>Meaning</td><td>12 of 14</td><td>100%</td><td>89%</td></tr><tr><td>Blend</td><td>13 of 14</td><td>100%</td><td>89%</td></tr></tbody></table>
+<p>The one probe Blend still misses is Paco de Lucía. The collection has no flamenco books or art yet, so the fix is more data.</p>
+<h2>How it&#x27;s built</h2>
+<p>The pipeline runs in Python: pandas for cleaning, scikit-learn for TF-IDF and nearest neighbors, sentence-transformers for embeddings, and FastAPI for the search, recommend, bridges and graph endpoints. A build script precomputes every work&#x27;s neighbors so the live explorer runs in the browser with no server, and a test checks that it draws the same graphs as the API.</p>
+<h2>What comes next</h2>
+<p>Clustering, keyword extraction from descriptions, more probes for the scorecard, and more collections, starting with the flamenco gap. After that, Signals plugs into Library of Morenita.</p>
+<h2>Sources</h2><ol><li><a href="https://libraryofmorenita-hub.github.io/morenitaSignals/">Morenita Signals live explorer</a></li><li><a href="https://github.com/libraryofmorenita-hub/morenitaSignals">Morenita Signals source code (GitHub)</a></li></ol>
+<p><a class="go" href="https://libraryofmorenita-hub.github.io/muses-of-morenita/case-study/?id=11381b1c-5cec-4a0e-b69b-9d94265ad7a6">Open the full story</a> · <a href="https://libraryofmorenita-hub.github.io/muses-of-morenita/">Morenita Technology</a></p>
+</main>
+</body>
+</html>

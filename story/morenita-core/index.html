@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>morenita-core: One Safety Core for Every Machine We Build | Morenita Technology</title>
+<meta name="description" content="The tested C core under our hardware: it reads every sensor with suspicion, and a small supervisor gets the last word on every output.">
+<link rel="canonical" href="https://libraryofmorenita-hub.github.io/muses-of-morenita/story/morenita-core/">
+<meta property="og:site_name" content="Morenita Technology">
+<meta property="og:type" content="article">
+<meta property="og:title" content="morenita-core: One Safety Core for Every Machine We Build">
+<meta property="og:description" content="The tested C core under our hardware: it reads every sensor with suspicion, and a small supervisor gets the last word on every output.">
+<meta property="og:url" content="https://libraryofmorenita-hub.github.io/muses-of-morenita/story/morenita-core/">
+<meta property="og:image" content="https://libraryofmorenita-hub.github.io/muses-of-morenita/stories/us/bench-team-card.jpg">
+<meta property="article:author" content="Amelia-Viktoria Arabe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="morenita-core: One Safety Core for Every Machine We Build">
+<meta name="twitter:description" content="The tested C core under our hardware: it reads every sensor with suspicion, and a small supervisor gets the last word on every output.">
+<meta name="twitter:image" content="https://libraryofmorenita-hub.github.io/muses-of-morenita/stories/us/bench-team-card.jpg">
+<meta name="author" content="Amelia-Viktoria Arabe">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "morenita-core: One Safety Core for Every Machine We Build", "description": "The tested C core under our hardware: it reads every sensor with suspicion, and a small supervisor gets the last word on every output.", "image": "https://libraryofmorenita-hub.github.io/muses-of-morenita/stories/us/bench-team-card.jpg", "url": "https://libraryofmorenita-hub.github.io/muses-of-morenita/story/morenita-core/", "author": {"@type": "Person", "name": "Amelia-Viktoria Arabe", "url": "https://libraryofmorenita-hub.github.io/muses-of-morenita/amelia-the-engineer/"}, "publisher": {"@type": "Organization", "name": "Morenita Technology", "url": "https://libraryofmorenita-hub.github.io/muses-of-morenita/"}}</script>
+<script>location.replace("https://libraryofmorenita-hub.github.io/muses-of-morenita/case-study/?id=fcf3fa4d-fb35-4217-9f16-e7489cca29b4" + location.hash);</script>
+<style>
+body { margin: 0; background: #faf8f4; color: #1f1b17; font: 17px/1.65 Georgia, "Times New Roman", serif; }
+main { max-width: 680px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-left, 0px)) 80px; }
+.cat { font: 12px/1.4 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #6a5f55; }
+h1 { font-weight: 400; font-size: 2.1rem; line-height: 1.15; margin: .4em 0 .3em; text-wrap: balance; }
+.deck { font-size: 1.1rem; color: #4a423b; }
+.meta { font: 13px/1.5 system-ui, sans-serif; color: #6a5f55; margin-bottom: 2em; }
+img { max-width: 100%; height: auto; display: block; }
+figure { margin: 1.6em 0; } figcaption { font: 13px/1.5 system-ui, sans-serif; color: #6a5f55; margin-top: .4em; }
+table { border-collapse: collapse; width: 100%; font: 14px/1.5 system-ui, sans-serif; display: block; overflow-x: auto; }
+th, td { border-bottom: 1px solid #ddd5cb; padding: 6px 10px; text-align: left; }
+.go { display: inline-block; margin: 1em 0 2em; font: 14px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<main>
+<div class="cat">Embedded Systems · Safety</div>
+<h1>morenita-core: One Safety Core for Every Machine We Build</h1>
+<p class="deck">The tested C core under our hardware: it reads every sensor with suspicion, and a small supervisor gets the last word on every output.</p>
+<p class="meta">Amelia-Viktoria Arabe · Lead engineer · 2026</p>
+<a class="go" href="https://libraryofmorenita-hub.github.io/muses-of-morenita/case-study/?id=fcf3fa4d-fb35-4217-9f16-e7489cca29b4">Read the full story with photos</a>
+
+<h2>Why one core</h2>
+<p>Every machine we build has the same skeleton. Sensors read the world, a controller decides what to do, actuators move something, and a log remembers it all. A vital signs monitor, a solar charge controller and a car part look different on the outside and share that skeleton inside.</p>
+<p>So Amelia wrote the skeleton once. morenita-core is a portable C library that every product builds on. Each product supplies only what makes it different: its sensors and actuators, its signal list, its control logic, its limits and its safe state. MAXINE and SOL are the first Morenita products set to run on it, and the first product definition is client work that stays private.</p>
+<h2>How a decision moves</h2>
+<p>Data moves in one direction, with no shortcuts:</p>
+<ol><li><strong>The signal layer</strong> turns every input into the same shape: a value, a unit, a timestamp and a quality. It checks range, rate of change and age, and rejects numbers that are not numbers. Every reading carries one of four labels: OK, stale, implausible or missing.</li><li><strong>The mode engine</strong> is a table-driven state machine. It proposes what the actuators should do, and it never touches them directly.</li><li><strong>The safety supervisor</strong> is small, separate and gets the last word. It clamps every command, limits how fast it can change, and forces every actuator to its safe value the moment a fault appears.</li><li><strong>The hardware layer</strong> carries the approved command to the real world.</li></ol>
+<p>The safe state differs by product and is always chosen on purpose. For MAXINE it means never showing a wrong vital sign quietly. For a solar charger it means reducing or cutting the charge current.</p>
+<h2>The rules</h2>
+<ul><li>Listen before commanding. The core reads a host system before it ever writes to it.</li><li>The supervisor takes no orders from the app or the mode engine.</li><li>A reading that is not OK never commands anything.</li><li>No mode behaves differently because it detects a test, a measurement or an inspection. Modes follow the user, the place and the time, nothing else.</li><li>No dynamic memory and no unbounded loops in the parts that keep people safe.</li><li>One file defines every signal and generates both the firmware tables and the interface document, so the two can never drift apart.</li></ul>
+<h2>Testing the tests</h2>
+<p>The code builds with strict compiler warnings treated as errors, and every test runs twice: once plain, once under address and undefined-behavior sanitizers.</p>
+<table><thead><tr><th>Test</th><th>What it proves</th></tr></thead><tbody><tr><td>Unit tests</td><td>Each piece on its own: signal quality, modes, supervisor rules</td></tr><tr><td>Fault injection</td><td>One scenario for every failure in the product&#x27;s failure-mode analysis</td></tr><tr><td>Invariants</td><td>200,000 cycles of random hostile input: the output stays in range, is never NaN, and is always safe during a fault</td></tr><tr><td>Replay</td><td>A recorded log runs through the signal layer and must match a golden output exactly</td></tr><tr><td>Dependency check</td><td>The supervisor never depends on the modes or the app link</td></tr></tbody></table>
+<p>283 checks pass. Then the tests themselves face a test. Before a module is accepted, its code is broken on purpose in many small ways, and the tests must fail every time. Of 27 deliberate breakages, the tests caught 26, and the last one changed nothing the code could ever reach.</p>
+<p>That process found two real problems before any hardware existed: a build rule that would have hidden failing tests, and a missing test for an actuator drifting the opposite way. Both are fixed.</p>
+<h2>What comes next</h2>
+<p>The logger comes next: fixed-size records of every signal, mode, command and fault, with fault logging that cannot be switched off. Then a link layer for phones, with authenticated pairing and a short list of allowed commands and no path to the supervisor&#x27;s limits. The core proves itself when the same supervisor and logger run unchanged on two different products.</p>
+<p><a class="go" href="https://libraryofmorenita-hub.github.io/muses-of-morenita/case-study/?id=fcf3fa4d-fb35-4217-9f16-e7489cca29b4">Open the full story</a> · <a href="https://libraryofmorenita-hub.github.io/muses-of-morenita/">Morenita Technology</a></p>
+</main>
+</body>
+</html>
