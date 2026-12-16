@@ -29,7 +29,7 @@ SB_URL = "https://kebmscbmfzpvcqrvvpul.supabase.co"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_IMAGE = "stories/us/bench-team-card.jpg"
 AUTHOR = "Amelia-Viktoria Arabe"
-FIELDS = "id,title,category,description,image_url,role,team,year,story,display_mode,sort_order"
+FIELDS = "id,title,category,description,image_url,role,team,year,story,display_mode,sort_order,status"
 
 
 def anon_key():
@@ -39,7 +39,7 @@ def anon_key():
 
 def fetch():
     key = anon_key()
-    url = f"{SB_URL}/rest/v1/projects?select={FIELDS}&display_mode=eq.case-study&order=sort_order"
+    url = f"{SB_URL}/rest/v1/projects?select={FIELDS}&display_mode=eq.case-study&or=(status.is.null,status.neq.Draft)&order=sort_order"
     req = urllib.request.Request(url, headers={"apikey": key, "Authorization": f"Bearer {key}"})
     return json.load(urllib.request.urlopen(req, timeout=30))
 
@@ -201,4 +201,5 @@ def build(rows):
 
 if __name__ == "__main__":
     rows = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else fetch()
+    rows = [r for r in rows if (r.get('status') or '') != 'Draft']
     build(rows)
