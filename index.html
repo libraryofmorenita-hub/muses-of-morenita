@@ -1300,6 +1300,20 @@ body { padding-top: 52px; }
   align-items: end;
 }
 
+/* Mission: the thesis and Amelia's own words */
+.thesis-band { margin: 0; padding: 72px 48px; background: var(--sun); display: grid; gap: 18px; }
+.thesis-band .about-eyebrow { color: var(--espresso); margin-bottom: 0; }
+.thesis-quote { margin: 0; max-width: 22ch; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.05; color: var(--espresso); text-wrap: balance; }
+.thesis-by { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--espresso); }
+.her-words { padding: 64px 48px; background: var(--white); border-top: 1px solid var(--gray-mid); }
+.her-words-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+.her-words-list blockquote { margin: 0; padding-left: 18px; border-left: 3px solid var(--sun); font-family: var(--font-display); font-size: 22px; line-height: 1.35; color: var(--espresso); }
+@media (max-width: 768px) {
+  .thesis-band, .her-words { padding: 48px 20px; }
+  .her-words-list { grid-template-columns: 1fr; }
+  .her-words-list blockquote { font-size: 19px; }
+}
+
 .about-photo {
   display: block;
   width: 100%;
@@ -2697,6 +2711,13 @@ body { padding-top: 52px; }
     </div>
   </div>
 
+  <!-- The thesis, in Amelia's words -->
+  <figure class="thesis-band">
+    <div class="about-eyebrow">Our thesis</div>
+    <blockquote class="thesis-quote">Technology as a mechanism to store memories, share culture, and evolve the human mind.</blockquote>
+    <figcaption class="thesis-by">Amelia-Viktoria Arabe, founder</figcaption>
+  </figure>
+
   <div class="prose-section">
     <div class="prose-title">The world we decided not to accept.</div>
     <div class="prose">
@@ -2704,6 +2725,16 @@ body { padding-top: 52px; }
       <p>It rewards the loudest voice. It splits brilliant, many-sided people across a dozen platforms and asks them to be one thing at a time. And it leaves the physical world, the one with hospital beds, power grids and the fabric on our backs, waiting for someone to care enough to rebuild it.</p>
       <p>We decided to care. We decided that technology should hand people their time, their health, their power and their stories back. We decided the work would start now, small and specific, and that we would build it in the open so anyone could see how it is done and join in.</p>
     </div>
+  </div>
+
+  <div class="her-words">
+    <div class="values-eyebrow">In Amelia&rsquo;s words</div>
+    <ul class="her-words-list">
+      <li><blockquote>Synchronicity is made possible with infrastructure that manages the tempo and sets the tone, as a cello in a symphony.</blockquote></li>
+      <li><blockquote>Human creations are more beautiful when the process to completion cultivates healthy human connections.</blockquote></li>
+      <li><blockquote>The pursuit of knowledge partnered with the pursuit of happiness is a recipe for happy &amp; healthy individuals focused on creating a happy &amp; healthy future.</blockquote></li>
+      <li><blockquote>A gentle, motivated, and open mind that is determined to create an environment that anyone would feel safe in.</blockquote></li>
+    </ul>
   </div>
 
   <div class="star-list" style="background:var(--gray-light);">
