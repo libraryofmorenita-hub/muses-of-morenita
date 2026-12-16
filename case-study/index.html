@@ -999,7 +999,7 @@ function setupNav(p) {
   }
 
   if (!p.toggle_id) return;
-  sb.from('projects').select('id,category,title').eq('toggle_id', p.toggle_id).order('sort_order')
+  sb.from('projects').select('id,category,title').eq('toggle_id', p.toggle_id).or('status.is.null,status.neq.Draft').order('sort_order')
     .then(({ data: siblings }) => {
       if (!siblings || siblings.length < 2) return;
       const idx = siblings.findIndex(s => s.id === p.id);
