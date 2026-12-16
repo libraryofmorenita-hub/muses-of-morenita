@@ -161,7 +161,7 @@ th, td {{ border-bottom: 1px solid #ddd5cb; padding: 6px 10px; text-align: left;
 def build(rows):
     today = datetime.date.today().isoformat()
     os.makedirs(os.path.join(ROOT, "story"), exist_ok=True)
-    seen, urls = set(), [BASE, BASE + "amelia-the-engineer/", BASE + "viktoria-the-model/"]
+    seen, urls = set(), [BASE, BASE + "amelia/", BASE + "viktoria/"]
     for r in rows:
         if not r.get("title") or not (r.get("story") or r.get("description")):
             continue
@@ -179,7 +179,7 @@ def build(rows):
         jsonld = json.dumps({
             "@context": "https://schema.org", "@type": "Article", "headline": r["title"],
             "description": desc, "image": image, "url": url,
-            "author": {"@type": "Person", "name": AUTHOR, "url": BASE + "amelia-the-engineer/"},
+            "author": {"@type": "Person", "name": AUTHOR, "url": BASE + "amelia/"},
             "publisher": {"@type": "Organization", "name": "Morenita Technology", "url": BASE},
         }).replace("</", "<\\/")
         page = PAGE.format(
