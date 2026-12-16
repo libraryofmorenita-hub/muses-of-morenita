@@ -1,0 +1,16 @@
+/* Greyscale until launch (Dec 16, 2026).
+   The sun yellow and sky blue palette stays in shared/tokens.css. This file
+   maps those accents to greys so the site reads as black, white and grey.
+   To bring the color back, delete this file and its <link> tags. */
+:root, [data-theme="light"] {
+  --sun: #e6e6e6;
+  --sun-soft: #efefef;
+  --sun-tint: #f4f4f4;
+  --sky: #dedede;
+  --sky-tint: #f2f2f2;
+  --sky-ink: #111111;
+  --mark-gold: #6b6b6b;
+}
+.btn-terra { background: #111111 !important; color: #ffffff !important; }
+.btn-terra:hover { background: #333333 !important; }
+.ghost-link { background-image: linear-gradient(#111111, #111111) !important; background-size: 100% 1px !important; }

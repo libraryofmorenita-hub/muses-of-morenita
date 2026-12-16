@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.min.js"></script>
 <link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/greyscale.css">
 <script src="../shared/app-shell.js"></script>
 <style>
 :root {
@@ -725,8 +726,8 @@ function backLabel(url) {
     return 'Back to Morenita Technology';
   }
   if (path.indexOf('/portfolio') === 0) return 'Back to the Portfolio';
-  if (path.indexOf('/amelia-the-engineer') === 0) return 'Back to the Portfolio';
-  if (path.indexOf('/viktoria-the-model') === 0) return 'Back to the Modeling Book';
+  if (path.indexOf('/amelia') === 0) return 'Back to the Portfolio';
+  if (path.indexOf('/viktoria') === 0) return 'Back to the Modeling Book';
   if (path.indexOf('/observatory') === 0) return 'Back to the Observatory';
   if (path.indexOf('/board') === 0) return 'Back to the Board';
   return 'Back';

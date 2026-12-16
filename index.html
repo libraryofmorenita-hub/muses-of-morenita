@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/greyscale.css">
 <style>
 :root {
   /* Dark section backgrounds */
@@ -83,6 +84,54 @@ body {
   text-transform: uppercase;
 }
 
+/* ─── MAGAZINE FEED (home and Studio) ─── */
+.divider-link { display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-decoration: none; }
+.divider-link .divider-more { opacity: 0.7; }
+.divider-link:hover .divider-more, .divider-link:focus-visible .divider-more { opacity: 1; text-decoration: underline; }
+.mag-feed { column-count: 3; column-gap: 28px; padding: 32px 48px 8px; background: var(--white); }
+.mag-feed.is-studio { column-count: 3; padding-top: 8px; }
+.mag-card { break-inside: avoid; margin: 0 0 28px; display: block; color: var(--espresso); text-decoration: none; border-top: 1px solid var(--gray-mid); padding-top: 14px; }
+.mag-card[data-href] { cursor: pointer; }
+.mag-card img { display: block; width: 100%; height: auto; margin-bottom: 12px; filter: grayscale(1); transition: filter 400ms ease; background: var(--gray-light); }
+.mag-card:hover img, .mag-card:focus-within img, .mag-card:active img { filter: none; }
+.mag-kind { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.mag-title { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
+.mag-body { font-family: var(--font-body); font-size: 13px; line-height: 1.65; color: var(--gray-dark); margin: 0 0 8px; }
+.mag-credit { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray-dark); }
+.mag-credit a { color: inherit; border-bottom: 1px solid currentColor; text-decoration: none; }
+.mag-card.is-quote { border-top: 2px solid var(--espresso); padding-top: 22px; }
+.mag-card.is-quote blockquote { margin: 0 0 14px; font-family: var(--font-display); font-size: 28px; line-height: 1.12; text-wrap: balance; }
+.mag-card.is-story.no-image .mag-title { font-size: 26px; }
+.mag-card.is-bench { background: var(--gray-light); border-top: 0; padding: 18px; }
+.mag-card.is-bench .mag-title { font-size: 19px; line-height: 1.35; }
+.mag-date { font-family: var(--font-body); font-size: 11px; color: var(--gray-dark); margin-bottom: 8px; }
+.mag-read { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--espresso); }
+.mag-more { padding: 8px 48px 48px; background: var(--white); }
+.mag-loading { font-family: var(--font-body); font-size: 13px; color: var(--gray-dark); }
+.studio-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding: 72px 48px 40px; background: var(--white); border-bottom: 1px solid var(--gray-mid); }
+.studio-title { margin: 8px 0 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(40px, 5vw, 68px); line-height: 1; color: var(--espresso); text-wrap: balance; }
+.studio-intro p { font-family: var(--font-body); font-size: 15px; line-height: 1.8; color: var(--gray-dark); margin: 0 0 14px; max-width: 60ch; }
+.studio-thesis { margin: 18px 0 26px; font-family: var(--font-display); font-size: 26px; line-height: 1.2; color: var(--espresso); }
+.studio-hero .btn-outline-light.studio-outline { color: var(--espresso); border: 1px solid var(--gray-mid); background: transparent; }
+a.btn-terra { display: inline-block; text-decoration: none; }
+.studio-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 24px 48px 16px; background: var(--white); }
+.crew-lead { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; margin: 8px 0 56px; }
+.crew-photo { width: 100%; height: auto; display: block; }
+.crew-name { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.1; margin: 6px 0 12px; color: var(--espresso); }
+.crew-body p, .ambassador p { font-family: var(--font-body); font-size: 14px; line-height: 1.75; color: var(--gray-dark); margin: 0 0 14px; max-width: 58ch; }
+.ambassadors-eyebrow { margin-bottom: 20px; }
+.ambassador-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.ambassador { border-top: 1px solid var(--gray-mid); padding-top: 20px; }
+.ambassador-mono { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--espresso); display: grid; place-items: center; font-family: var(--font-display); font-size: 22px; margin-bottom: 12px; }
+@media (max-width: 1100px) { .mag-feed, .mag-feed.is-studio { column-count: 2; } }
+@media (max-width: 768px) {
+  .mag-feed, .mag-feed.is-studio { column-count: 1; padding: 20px 20px 4px; }
+  .mag-more, .studio-filters { padding-left: 20px; padding-right: 20px; }
+  .studio-hero { grid-template-columns: 1fr; gap: 24px; padding: 48px 20px 28px; }
+  .crew-lead, .ambassador-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .mag-card img { transition: none; } }
+
 /* ─── NAVIGATION ─── */
 #nav {
   position: fixed;
@@ -100,9 +149,11 @@ body {
   transition: background 0.3s ease, border-color 0.3s ease;
 }
 
+/* The nav stays solid on every page: a see-through bar let the stories
+   show through it as the home page scrolled. */
 #nav.transparent {
-  background: transparent;
-  border-bottom-color: rgba(0,0,0,0.1);
+  background: var(--white);
+  border-bottom-color: var(--gray-mid);
 }
 
 .nav-logo {
@@ -2191,9 +2242,9 @@ body { padding-top: 52px; }
 <nav id="nav">
   <a class="nav-logo" onclick="navigate('/')">Morenita Technology</a>
   <div class="nav-center">
-    <a data-route="/archive" onclick="navigate('/archive')">Archive</a>
     <a data-route="/mission" onclick="navigate('/mission')">Mission</a>
-    <a data-route="/about" onclick="navigate('/about')">About</a>
+    <a data-route="/team" onclick="navigate('/team')">Team</a>
+    <a data-route="/studio" onclick="navigate('/studio')">Studio</a>
   </div>
   <div class="nav-right">
     <div class="nav-hamburger" onclick="toggleMobileMenu()" id="hamburger">
@@ -2205,9 +2256,9 @@ body { padding-top: 52px; }
 <!-- Mobile menu -->
 <div class="nav-mobile-menu" id="mobileMenu">
   <a onclick="navigate('/'); closeMobileMenu()">Home</a>
-  <a onclick="navigate('/archive'); closeMobileMenu()">Archive</a>
   <a onclick="navigate('/mission'); closeMobileMenu()">Mission</a>
-  <a onclick="navigate('/about'); closeMobileMenu()">About</a>
+  <a onclick="navigate('/team'); closeMobileMenu()">Team</a>
+  <a onclick="navigate('/studio'); closeMobileMenu()">Studio</a>
 </div>
 
 <!-- ═══════════════════════════════════════
@@ -2226,18 +2277,18 @@ body { padding-top: 52px; }
   <div class="landing-grid" id="landingHero">
 
     <!-- Left: Lead story -->
-    <div class="landing-left" style="cursor:pointer;" onclick="window.location.href='case-study/?id=73b0104a-519a-479d-bade-42941be1b378&from=inventor'">
+    <div class="landing-left" style="cursor:pointer;" onclick="window.location.href='story/arnold/'">
       <div class="lead-category">Engineering</div>
       <div class="lead-img lead-img-photo" role="img" aria-label="Design drawing of the ARNOLD rover with its milkweed trap" style="background:url('stories/arnold/hero.jpg') 70% center/cover;"></div>
       <h1 class="lead-title">ARNOLD: A Rover Against the Spotted Lanternfly</h1>
       <div class="lead-deck">An autonomous rover with a milkweed trap and a scheduled sprayer, built to fight the spotted lanternfly on Loyola Maryland's arboretum campus.</div>
       <div class="lead-meta">Amelia-Viktoria Arabe &nbsp;&middot;&nbsp; Engineering &nbsp;&middot;&nbsp; 9 min read</div>
-      <a class="ghost-link" href="case-study/?id=73b0104a-519a-479d-bade-42941be1b378&amp;from=inventor">Read the Case Study</a>
+      <a class="ghost-link" href="story/arnold/">Read the Case Study</a>
     </div>
 
     <!-- Center: Secondary stories -->
     <div class="landing-center">
-      <div class="story-card is-stacked" style="cursor:pointer;" onclick="window.location.href='case-study/?id=c4d5c967-09ef-4041-bd65-79e891075b4b&from=inventor'">
+      <div class="story-card is-stacked" style="cursor:pointer;" onclick="window.location.href='story/neurosect/'">
         <div class="story-category">Biomedical Research</div>
         <div class="story-thumb story-photo" role="img" aria-label="Amelia's drawing of the NeuroSect chamber" style="background-image:url('stories/neurosect/hero-card.jpg');background-position:48% 62%"></div>
         <div>
@@ -2246,7 +2297,7 @@ body { padding-top: 52px; }
           <div class="story-meta">Amelia-Viktoria Arabe &nbsp;&middot;&nbsp; 8 min read</div>
         </div>
       </div>
-      <div class="story-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=6a2941dc-8a1a-4e69-98d6-482b45900bb3&from=engineer'">
+      <div class="story-card" style="cursor:pointer;" onclick="window.location.href='story/this-is-us/'">
         <div class="story-thumb story-photo" role="img" aria-label="The studio bench from above: notebooks, multimeter, solder and sensor boards" style="background-image:url('stories/us/bench-team-card.jpg');background-position:55% center"></div>
         <div>
           <div class="story-category">Mission</div>
@@ -2255,7 +2306,7 @@ body { padding-top: 52px; }
           <div class="story-meta">Amelia-Viktoria Arabe &nbsp;&middot;&nbsp; Mission</div>
         </div>
       </div>
-      <div class="story-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=9dba7d9b-d12e-447c-a944-e58a8f5c1e6d&from=engineer'">
+      <div class="story-card" style="cursor:pointer;" onclick="window.location.href='story/ballmecca/'">
         <div class="story-thumb story-thumb-logo" role="img" aria-label="Ballmecca logo"><img src="stories/ballmecca/logo-cyan.png" alt=""></div>
         <div>
           <div class="story-category">Youth Sports</div>
@@ -2268,11 +2319,11 @@ body { padding-top: 52px; }
 
     <!-- Right: Sidebar -->
     <div class="landing-sidebar">
-      <div class="sidebar-section-label">From the Archive</div>
+      <div class="sidebar-section-label">From the Studio</div>
       <div class="archive-card">
-        <div class="archive-card-title">Latest in the Archive</div>
+        <div class="archive-card-title">Latest stories</div>
         <div class="home-latest" id="home-latest"></div>
-        <a class="ghost-link" style="display:inline-block;margin-top:14px;" onclick="navigate('/archive')">Open the Archive</a>
+        <a class="ghost-link" style="display:inline-block;margin-top:14px;" onclick="navigate('/studio')">Open the Studio</a>
       </div>
 
       <div class="join-cta-box">
@@ -2292,67 +2343,13 @@ body { padding-top: 52px; }
     <div class="workshop-grid" id="workshop-grid"></div>
   </section>
 
-  <!-- Section divider strip -->
-  <div class="divider-strip">
-    <span>More Stories</span>
-  </div>
-
-  <!-- Below fold: four column grid -->
-  <div class="below-fold">
-    <div class="below-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=1e0d380d-f859-43f6-9795-3d8b406cb436&from=engineer'">
-      <div class="below-img story-photo" role="img" aria-label="Madeline Abiera on set" style="background-image:url('https://madelineabiera.com/director%20madeline%20web.jpg')"></div>
-      <div class="below-category">Collaborator</div>
-      <div class="below-title">Meet Madeline Abiera, Film Director</div>
-      <div class="below-meta">Amelia-Viktoria Arabe &nbsp;&middot;&nbsp; 4 min read</div>
-    </div>
-    <div class="below-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=fcf3fa4d-fb35-4217-9f16-e7489cca29b4&from=inventor'">
-      <div class="below-img story-sigil" role="img" aria-label="morenita-core icon"><img src="shared/sigils/core.svg" alt="" width="88" height="88"></div>
-      <div class="below-category">Embedded Systems</div>
-      <div class="below-title">morenita-core: One Safety Core for Every Machine We Build</div>
-      <div class="below-meta">Amelia-Viktoria Arabe &nbsp;&middot;&nbsp; 3 min read</div>
-    </div>
-    <div class="below-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=ca751097-74f1-48ea-a7db-a455387639df&from=inventor'">
-      <div class="below-img story-photo" role="img" aria-label="The MAXINE bench: Mikah soldering beside the build log" style="background-image:url('stories/maxine/bench-overhead-card.jpg');background-position:center center"></div>
-      <div class="below-category">Biomedical Engineering</div>
-      <div class="below-title">MAXINE v2: A Quieter Vital Signs Monitor</div>
-      <div class="below-meta">Amelia-Viktoria Arabe &nbsp;&middot;&nbsp; 4 min read</div>
-    </div>
-    <div class="below-card" style="cursor:pointer;" onclick="window.location.href='case-study/?id=2c49a28d-1717-4cf3-9097-c1aeddc4e05e&from=cellist'">
-      <div class="below-img story-photo" role="img" aria-label="Amelia-Viktoria Arabe in a striped button-down shirt, black and white" style="background-image:url('viktoria-the-model/media/headshot-stripe-bw-wide-card.jpg');background-position:center center"></div>
-      <div class="below-category">Profile</div>
-      <div class="below-title">Amelia, the Renaissance Woman</div>
-      <div class="below-meta">Amelia-Viktoria Arabe &nbsp;&middot;&nbsp; 8 min read</div>
-    </div>
-  </div>
-
-  <!-- From the Studio: small notes that do not open a story -->
-  <div class="divider-strip">
+  <!-- From the Studio: one magazine feed of stories, paintings, sketches and notes -->
+  <a class="divider-strip divider-link" onclick="navigate('/studio')">
     <span>From the Studio</span>
-  </div>
-  <div class="notes-feed">
-    <figure class="note-card note-darkroom">
-      <div class="below-img note-photo" role="img" aria-label="An oil painting of a stained glass window, seen from the side: a gold and blue ring around green, rose and violet scrollwork" style="background-image:url('stories/notes/oro-vista-card.jpg');background-position:center 40%"></div>
-      <div class="below-category">The Darkroom</div>
-      <figcaption class="note-caption">Oro Vista, oil on canvas. Amelia paints stained glass in thin glazes so light seems to pass through it. This one began with the window in her grandmother&rsquo;s home in Manila.</figcaption>
-      <div class="below-meta">Painting and photo by Amelia-Viktoria Arabe</div>
-    </figure>
-    <figure class="note-card note-quote">
-      <blockquote class="note-quote-text">&ldquo;Art is long, and Time is fleeting.&rdquo;</blockquote>
-      <figcaption class="below-meta note-quote-credit"><a href="https://www.poetryfoundation.org/poems/44644/a-psalm-of-life" target="_blank" rel="noopener">Henry Wadsworth Longfellow</a>, <cite>A Psalm of Life</cite>, 1838</figcaption>
-    </figure>
-    <div class="note-card note-bench">
-      <div class="below-category">From the Bench</div>
-      <div class="note-date">December 15, 2026</div>
-      <p class="note-bench-text">From one person&rsquo;s fMRI scans, the NeuroSect decoder picked the exact photo they saw out of 100 test photos 35 times. Chance is once.</p>
-      <a class="ghost-link" href="case-study/?id=c4d5c967-09ef-4041-bd65-79e891075b4b&amp;from=inventor">Read NeuroSect</a>
-    </div>
-    <figure class="note-card note-onset">
-      <div class="below-img note-photo" role="img" aria-label="Viktoria Arabe in a white strapless dress with a jeweled bodice and belt, arms crossed, on a white studio backdrop" style="background-image:url('stories/notes/studio-white-card.jpg');background-position:center 10%"></div>
-      <div class="below-category">On Set</div>
-      <figcaption class="note-caption">Viktoria Arabe in the studio, 2026.</figcaption>
-      <div class="below-meta">Photo: <a class="photo-credit" href="https://vincetrupsinstudio.com/" target="_blank" rel="noopener">Vince Trupsin</a></div>
-    </figure>
-  </div>
+    <span class="divider-more">Open the Studio</span>
+  </a>
+  <div class="mag-feed" id="homeFeed" aria-live="polite"></div>
+  <div class="mag-more"><a class="ghost-link" onclick="navigate('/studio')">See everything in the Studio</a></div>
 
   <!-- Platform intro band -->
   <div class="platform-band">
@@ -2364,29 +2361,7 @@ body { padding-top: 52px; }
       <div class="platform-body">A creative technology studio in Los Angeles. We make modular tech, sustainable energy systems and functional fashion, and we write about how each one is made.</div>
       <div class="platform-btns">
         <button class="btn-terra" onclick="navigate('/mission')">Read the mission</button>
-        <button class="btn-outline-light" onclick="navigate('/archive')">Explore the archive</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Feature tiles -->
-  <div class="feature-section">
-    <div class="feature-eyebrow">What we build</div>
-    <div class="feature-tiles">
-      <div class="feature-tile">
-        <div class="diamond"></div>
-        <div class="tile-title">Modular tech.</div>
-        <div class="tile-body">Open, adaptable hardware and software that people can build on, like MAXINE, our open-source vital signs monitor.</div>
-      </div>
-      <div class="feature-tile">
-        <div class="diamond"></div>
-        <div class="tile-title">Sustainable energy.</div>
-        <div class="tile-body">Solar power and photovoltaic textiles designed for net-zero living and working.</div>
-      </div>
-      <div class="feature-tile">
-        <div class="diamond"></div>
-        <div class="tile-title">Functional fashion.</div>
-        <div class="tile-body">Textiles and wearables where form and function are designed together.</div>
+        <button class="btn-outline-light" onclick="navigate('/studio')">Visit the Studio</button>
       </div>
     </div>
   </div>
@@ -2493,62 +2468,53 @@ body { padding-top: 52px; }
 <!-- ═══════════════════════════════════════
      PAGE 03 — THE ARCHIVE
 ═══════════════════════════════════════ -->
-<div id="page-archive" class="page">
+<div id="page-studio" class="page">
 
-  <!-- Hero -->
-  <div class="archive-hero">
+  <!-- Studio: the creative practice behind the technology -->
+  <div class="studio-hero">
     <div>
-      <div class="archive-hero-eyebrow">Morenita Technology</div>
-      <div class="archive-hero-title">The Archive</div>
-      <div class="archive-hero-body">Everything Morenita Technology writes and builds, in one place. Filter by kind to find a story, an invention or a product.</div>
+      <div class="archive-hero-eyebrow">Studio</div>
+      <h1 class="studio-title">The studio behind the technology.</h1>
     </div>
-    <div>
-      <div class="archive-stats">
-        <div>
-          <div class="archive-stat-num" id="archive-stat-total">&mdash;</div>
-          <div class="archive-stat-label">Pieces</div>
-        </div>
-        <div>
-          <div class="archive-stat-num" id="archive-stat-inv">&mdash;</div>
-          <div class="archive-stat-label">Inventions</div>
-        </div>
-        <div>
-          <div class="archive-stat-num" id="archive-stat-story">&mdash;</div>
-          <div class="archive-stat-label">Stories</div>
-        </div>
+    <div class="studio-intro">
+      <p>Amelia paints, plays cello, sketches and models, and each of those practices feeds the engineering. A painting teaches patience with layers. The cello teaches tempo. A sketch is where every machine starts.</p>
+      <p>The Studio keeps that work beside the inventions, because Morenita Technology holds one idea above the rest.</p>
+      <blockquote class="studio-thesis">&ldquo;Technology as a mechanism to store memories, share culture, and evolve the human mind.&rdquo;</blockquote>
+      <div class="mission-cta">
+        <a class="btn-terra" href="viktoria/">Viktoria&rsquo;s portfolio</a>
+        <button class="btn-outline-light studio-outline" onclick="navigate('/mission')">Read the mission</button>
       </div>
     </div>
   </div>
 
-  <!-- Kind filter (rendered from the database) -->
-  <div class="archive-filter-bar" id="archive-kind-strip"></div>
-  <div class="archive-count" id="archive-count"></div>
-
-  <!-- Grid — populated from Supabase on first visit -->
-  <div class="archive-product-grid" id="archive-grid">
-    <div class="archive-loading">Loading the archive&hellip;</div>
+  <div class="studio-filters" id="studioFilters" role="toolbar" aria-label="Show">
+    <button class="filter-pill active" data-kind="all">Everything</button>
+    <button class="filter-pill" data-kind="art">Paintings and sketches</button>
+    <button class="filter-pill" data-kind="story">Stories</button>
+    <button class="filter-pill" data-kind="words">Notes and words</button>
   </div>
+  <div class="mag-feed is-studio" id="studioFeed" aria-live="polite"><p class="mag-loading">Opening the Studio&hellip;</p></div>
 
-  <div id="footer-archive"></div>
+  <div id="footer-studio"></div>
 </div>
 
 <!-- ═══════════════════════════════════════
      PAGE 04 — ABOUT
 ═══════════════════════════════════════ -->
-<div id="page-about" class="page">
+<div id="page-team" class="page">
 
   <!-- Hero -->
   <div class="about-hero">
     <div>
-      <div class="about-eyebrow">Founder, Morenita Technology</div>
+      <div class="about-eyebrow">The team &middot; Founder</div>
       <div class="about-heading">Amelia-Viktoria Arabe</div>
-      <img class="about-photo" src="viktoria-the-model/media/headshot-stripe-sm.jpg" alt="Amelia-Viktoria Arabe in a striped button-down shirt" width="1200" height="800" loading="lazy">
+      <img class="about-photo" src="viktoria/media/headshot-stripe-sm.jpg" alt="Amelia-Viktoria Arabe in a striped button-down shirt" width="1200" height="800" loading="lazy">
       <div class="about-photo-credit">Photo: <a class="photo-credit" href="https://vincetrupsinstudio.com/" target="_blank" rel="noopener">Vince Trupsin</a></div>
     </div>
     <div>
       <div class="about-body">Amelia-Viktoria Arabe is an engineer, cellist and painter who founded Morenita Technology in 2025 to build technology for people. She studied computer and electrical engineering at Loyola University Maryland and works from Los Angeles on biomedical devices, robotics, materials research and the software that holds them together. She believes the best work happens when the people making it feel safe to be fully themselves.</div>
       <div class="mission-cta">
-        <button class="btn-terra" onclick="window.location.href='amelia-the-engineer/'">View Amelia&rsquo;s portfolio</button>
+        <button class="btn-terra" onclick="window.location.href='amelia/'">View Amelia&rsquo;s portfolio</button>
         <button class="btn-outline-light" style="color:var(--espresso);border-color:var(--gray-mid);" onclick="navigate('/mission')">Read the mission</button>
       </div>
     </div>
@@ -2634,34 +2600,34 @@ body { padding-top: 52px; }
     </div>
   </div>
 
-  <!-- Collaborators -->
+  <!-- The team -->
   <div class="team-section">
-    <div class="team-eyebrow">Collaborators</div>
-    <div class="team-heading">The people Amelia builds with.</div>
-    <div class="team-grid">
-      <div class="team-card">
-        <div class="img-ph team-img">Vega Robinson</div>
-        <div class="team-body">
-          <div class="team-name">Vega Robinson</div>
-          <div class="team-title-label">Art Director</div>
-          <div class="team-bio">Visual director, 3D animator, and painter. Leads brand identity and motion across Morenita projects.</div>
-        </div>
+    <div class="team-eyebrow">The team</div>
+    <div class="team-heading">The people building Morenita.</div>
+    <div class="crew-lead">
+      <img class="crew-photo" src="stories/feed/mikah-studio.jpg" alt="Mikah Tabalanza at the MAXINE bench in the studio, notebook open" loading="lazy" width="1200" height="900">
+      <div class="crew-body">
+        <div class="team-title-label">Biomedical Engineering Lead, MAXINE</div>
+        <div class="crew-name">Mikah Tabalanza</div>
+        <p>Mikah leads the biomedical engineering of MAXINE, Morenita&rsquo;s open-source vital signs monitor. She chooses and tests the sensors, runs the bench sessions and keeps the build log, so every design choice traces back to what a patient and a nurse need.</p>
+        <a class="ghost-link" href="story/maxine-v2/">Read the MAXINE story</a>
       </div>
-      <div class="team-card">
-        <div class="img-ph team-img">Madeline Abiera</div>
-        <div class="team-body">
-          <div class="team-name">Madeline Abiera</div>
-          <div class="team-title-label">Director of Film &amp; Media Production</div>
-          <div class="team-bio">Film director and production lead. Assembles crews and manages production from concept to delivery.</div>
-        </div>
+    </div>
+
+    <div class="team-eyebrow ambassadors-eyebrow">Ambassadors</div>
+    <div class="ambassador-grid">
+      <div class="ambassador">
+        <div class="ambassador-mono" aria-hidden="true">M</div>
+        <div class="crew-name">Madeline Abiera</div>
+        <div class="team-title-label">Director of Film and Media Production</div>
+        <p>Film director and production lead. Madeline assembles crews and carries a production from concept to delivery, and she brings Morenita&rsquo;s stories to the screen.</p>
+        <a class="ghost-link" href="https://madelineabiera.com/" target="_blank" rel="noopener">Her work</a>
       </div>
-      <div class="team-card">
-        <div class="img-ph team-img">Mikah Tabalanza</div>
-        <div class="team-body">
-          <div class="team-name">Mikah Tabalanza</div>
-          <div class="team-title-label">Associate Engineer</div>
-          <div class="team-bio">Electrical engineering and hardware prototyping. Supports Morenita engineering projects and brand design.</div>
-        </div>
+      <div class="ambassador">
+        <div class="ambassador-mono" aria-hidden="true">V</div>
+        <div class="crew-name">Vega Robinson</div>
+        <div class="team-title-label">Art Director</div>
+        <p>Visual director, 3D animator and painter. Vega leads brand identity and motion across Morenita projects.</p>
       </div>
     </div>
   </div>
@@ -2693,7 +2659,7 @@ body { padding-top: 52px; }
     <p>Morenita Technology is an early-stage studio. MAXINE and the studio&rsquo;s other research projects are not cleared medical devices, and nothing on this site is medical advice. Descriptions of products and research describe goals and work in progress, not guarantees of performance or availability, and nothing on this site is an offer to sell securities.</p>
   </div>
 
-  <div id="footer-about"></div>
+  <div id="footer-team"></div>
 </div>
 
 <!-- ═══════════════════════════════════════
@@ -2706,8 +2672,8 @@ body { padding-top: 52px; }
     <div class="manifesto-title">Build technology that gives people more room to be human.</div>
     <div class="manifesto-body">Morenita Technology exists to build technology that brings people together and leaves them more themselves. We refuse the idea that engineering and art, rigor and beauty, or ambition and kindness have to compete. We build modular tech, sustainable energy and functional fashion that prove they belong together.</div>
     <div class="mission-cta">
-      <button class="btn-terra" onclick="navigate('/about')">Read the origin story</button>
-      <button class="btn-outline-light" onclick="navigate('/archive')">Explore the archive</button>
+      <button class="btn-terra" onclick="navigate('/team')">Read the origin story</button>
+      <button class="btn-outline-light" onclick="navigate('/studio')">Visit the Studio</button>
     </div>
   </div>
 
@@ -2835,7 +2801,7 @@ body { padding-top: 52px; }
       <div class="platform-body">Engineers, artists, researchers, writers and curious people are all welcome here. Read the stories, follow the work, and tell us what you want to make.</div>
       <div class="platform-btns">
         <a href="mailto:missameliava@gmail.com?subject=Hello%20from%20the%20Morenita%20Technology%20mission%20page"><button class="btn-terra">Start a conversation</button></a>
-        <button class="btn-outline-light" onclick="navigate('/archive')">Explore the archive</button>
+        <button class="btn-outline-light" onclick="navigate('/studio')">Visit the Studio</button>
       </div>
     </div>
   </div>
@@ -3113,9 +3079,9 @@ body { padding-top: 52px; }
       <div>
         <div class="footer-col-label">Explore</div>
         <a class="footer-link" onclick="navigate('/')">Home</a>
-        <a class="footer-link" onclick="navigate('/archive')">Archive</a>
+        <a class="footer-link" onclick="navigate('/studio')">Studio</a>
         <a class="footer-link" onclick="navigate('/mission')">Mission</a>
-        <a class="footer-link" onclick="navigate('/about')">About</a>
+        <a class="footer-link" onclick="navigate('/team')">Team</a>
       </div>
       <div>
         <div class="footer-col-label">Connect</div>
@@ -3148,8 +3114,10 @@ let archiveLoaded = false;
 const routes = {
   '/': 'page-landing',
   '/muses': 'page-muses',
-  '/archive': 'page-archive',
-  '/about': 'page-about',
+  '/studio': 'page-studio',
+  '/archive': 'page-studio',
+  '/team': 'page-team',
+  '/about': 'page-team',
   '/mission': 'page-mission',
   '/login': 'page-login',
   '/join': 'page-join',
@@ -3175,7 +3143,14 @@ function rememberRoute() {
 window.addEventListener('hashchange', rememberRoute);
 rememberRoute();
 
+// Old names still open the new pages.
+const ROUTE_ALIASES = { '/archive': '/studio', '/about': '/team' };
+
 function showPage(route) {
+  if (ROUTE_ALIASES[route]) {
+    route = ROUTE_ALIASES[route];
+    try { history.replaceState(null, '', '#' + route); } catch (e) { /* keep the old address */ }
+  }
   const pageId = routes[route] || routes['/'];
 
   // Hide all pages
@@ -3186,15 +3161,15 @@ function showPage(route) {
   if (page) page.classList.add('active');
 
   // Load archive products on first visit
-  if (route === '/archive' && !archiveLoaded) loadArchiveProducts();
+  if (route === '/studio') loadStudioPage();
 
 
   // Per-route title, and noindex on routes that are hidden from navigation
   const ROUTE_TITLES = {
     '/': 'Morenita Technology | Inventions, stories and the people behind them',
-    '/archive': 'The Archive | Morenita Technology',
+    '/studio': 'Studio | Morenita Technology',
     '/mission': 'Mission | Morenita Technology',
-    '/about': 'Amelia-Viktoria Arabe, Founder of Morenita Technology',
+    '/team': 'Team | Morenita Technology',
     '/muses': 'The Muses | Morenita Technology',
     '/login': 'Sign in | Morenita Technology',
     '/join': 'Join | Morenita Technology'
@@ -3323,7 +3298,7 @@ function setMastheadDate() {
 // ─── FOOTER INJECTION ──────────────────────────────────
 function injectFooters() {
   const template = document.getElementById('footerTemplate');
-  const targets = ['footer-landing', 'footer-muses', 'footer-archive', 'footer-about', 'footer-mission'];
+  const targets = ['footer-landing', 'footer-muses', 'footer-studio', 'footer-team', 'footer-mission'];
   targets.forEach(id => {
     const el = document.getElementById(id);
     if (el && template) {
@@ -3764,7 +3739,7 @@ async function loadHomeArchive() {
   el.innerHTML = latest.map(p => {
     const href = safeUrl(p.internal_url) || safeUrl(p.purchase_url);
     const inner = `<span>${esc(KIND_LABELS[p.kind] || 'Piece')}</span>${esc(p.title)}`;
-    return href ? `<a href="${esc(href)}">${inner}</a>` : `<a onclick="navigate('/archive')">${inner}</a>`;
+    return href ? `<a href="${esc(href)}">${inner}</a>` : `<a onclick="navigate('/studio')">${inner}</a>`;
   }).join('');
 }
 
@@ -3808,7 +3783,7 @@ async function loadWorkshop() {
       const asks = Array.isArray(p.asks) ? p.asks.length : 0;
       const phaseName = phases[cur] ? phases[cur].title : '';
       const sig = (window.MORENITA_SIGILS || {})[p.project_id];
-      return `<a class="ws-card" href="case-study/?id=${esc(p.project_id)}&from=inventor">
+      return `<a class="ws-card" href="${STORY_PATHS[p.project_id] ? 'story/' + STORY_PATHS[p.project_id] + '/' : 'case-study/?id=' + esc(p.project_id)}">
         <div class="ws-pulse-row"><span class="ws-dot${fresh ? ' is-fresh' : ''}" aria-hidden="true"></span>${esc(updatedLabel(n))}${sig ? `<img class="ws-sigil" src="shared/sigils/${sig}.svg" alt="" width="44" height="44" loading="lazy">` : ''}</div>
         <h3 class="ws-name">${esc(p.title)}</h3>
         <p class="ws-deck">${esc(p.deck || '')}</p>
@@ -3830,6 +3805,93 @@ async function loadWorkshop() {
   } catch (e) { /* the Workshop stays hidden if it cannot load */ }
 }
 
+
+// Clean story addresses: story/<name>/ for every published story.
+const STORY_PATHS = {"01dbcebf-d834-4db2-b789-d98fdbc82561": "viktoria-arabe-on-camera-and-on-stage", "0e3b8761-cc3f-4515-aafe-6f65c70fb086": "maxine-v1", "11381b1c-5cec-4a0e-b69b-9d94265ad7a6": "morenita-signals", "1b774dae-13db-4b3f-ad13-2abd8d067697": "library-of-morenita", "1e0d380d-f859-43f6-9795-3d8b406cb436": "meet-madeline", "1f25f332-88bf-46c0-91eb-defc3ee958ba": "solar-fabrics", "2c49a28d-1717-4cf3-9097-c1aeddc4e05e": "amelia-the-renaissance-woman", "5d9af266-abd1-4ed5-b372-b57f574b69ea": "reading-dna-faster", "5e1f0a3c-7d4b-4c6e-9a21-0a7d0e6b2a11": "arnold-garden", "6a2941dc-8a1a-4e69-98d6-482b45900bb3": "this-is-us", "73b0104a-519a-479d-bade-42941be1b378": "arnold", "748b3720-2062-4224-ac01-aceaaf835718": "muses-of-morenita", "8c2d4f6a-1b3e-4a5c-8d7e-2f9b1c3e5a72": "a-wearable-for-nerve-pain-and-physical-therapy", "9dba7d9b-d12e-447c-a944-e58a8f5c1e6d": "ballmecca", "c4d5c967-09ef-4041-bd65-79e891075b4b": "neurosect", "ca751097-74f1-48ea-a7db-a455387639df": "maxine-v2", "fcf3fa4d-fb35-4217-9f16-e7489cca29b4": "morenita-core"};
+
+// ─── STUDIO FEED ───────────────────────────────────────
+// Paintings, sketches, notes, quotes, bench notes and stories, newest first.
+// Read from public.studio_feed; shared/studio-feed.json stands in if the
+// database cannot be reached.
+let studioFeedPromise = null;
+function loadStudioFeed() {
+  if (studioFeedPromise) return studioFeedPromise;
+  studioFeedPromise = (async () => {
+    try {
+      const query = sb.from('studio_feed').select('*').eq('published', true)
+        .order('published_on', { ascending: false }).order('sort_order');
+      const timeout = new Promise((resolve) => setTimeout(() => resolve({ data: null, error: 'timeout' }), 3000));
+      const { data, error } = await Promise.race([query, timeout]);
+      if (!error && data && data.length) return data;
+    } catch (e) { /* fall through to the saved copy */ }
+    try {
+      const r = await fetch('shared/studio-feed.json');
+      if (r.ok) return await r.json();
+    } catch (e) { /* nothing to show */ }
+    return [];
+  })();
+  return studioFeedPromise;
+}
+
+const FEED_KIND = { painting: 'Painting', sketch: 'Sketch', photo: 'Photo', note: 'Note', quote: 'Words', bench: 'From the bench', story: 'Story', idea: 'Idea' };
+const FEED_GROUP = { painting: 'art', sketch: 'art', photo: 'art', story: 'story', note: 'words', quote: 'words', bench: 'words', idea: 'words' };
+
+function feedCard(it) {
+  const href = safeUrl(it.link_url);
+  const credit = it.credit
+    ? `<div class="mag-credit">${it.credit_url ? `<a href="${esc(safeUrl(it.credit_url))}" target="_blank" rel="noopener">${esc(it.credit)}</a>` : esc(it.credit)}</div>` : '';
+  const open = href ? ` data-href="${esc(href)}" tabindex="0" role="link"` : '';
+  if (it.kind === 'quote') {
+    return `<figure class="mag-card is-quote"${open}><blockquote>&ldquo;${esc(it.body || '')}&rdquo;</blockquote>${credit}</figure>`;
+  }
+  if (it.kind === 'bench') {
+    const d = it.published_on ? new Date(it.published_on + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+    return `<div class="mag-card is-bench"${open}><div class="mag-kind">From the bench</div><div class="mag-date">${esc(d)}</div><p class="mag-title">${esc(it.body || '')}</p>${href ? '<span class="mag-read">Read the story</span>' : ''}</div>`;
+  }
+  const img = it.image_url ? `<img src="${esc(safeUrl(it.image_url))}" alt="${esc(it.title || FEED_KIND[it.kind] || '')}" loading="lazy">` : '';
+  const title = it.title ? `<h3 class="mag-title">${esc(it.title)}</h3>` : '';
+  const body = it.body ? `<p class="mag-body">${esc(it.body)}</p>` : '';
+  const read = it.kind === 'story' && href ? '<span class="mag-read">Read the story</span>' : '';
+  return `<article class="mag-card is-${esc(it.kind)}${img ? '' : ' no-image'}"${open}>${img}<div class="mag-kind">${esc(FEED_KIND[it.kind] || '')}</div>${title}${body}${credit}${read}</article>`;
+}
+
+function renderFeed(el, items) {
+  if (!el) return;
+  el.innerHTML = items.length ? items.map(feedCard).join('') : '<p class="mag-loading">New work is on the way.</p>';
+}
+
+async function loadHomeFeed() {
+  const items = await loadStudioFeed();
+  renderFeed(document.getElementById('homeFeed'), items.filter((i) => i.on_home !== false).slice(0, 9));
+  const latest = document.getElementById('home-latest');
+  if (latest) {
+    const stories = items.filter((i) => i.kind === 'story' && i.link_url).slice(0, 4);
+    latest.innerHTML = stories.map((i) => `<a href="${esc(safeUrl(i.link_url))}"><span>Story</span>${esc(i.title || '')}</a>`).join('');
+  }
+}
+
+let studioKind = 'all';
+async function loadStudioPage() {
+  const items = await loadStudioFeed();
+  renderFeed(document.getElementById('studioFeed'), studioKind === 'all' ? items : items.filter((i) => FEED_GROUP[i.kind] === studioKind));
+}
+
+document.addEventListener('click', (e) => {
+  const pill = e.target.closest('#studioFilters [data-kind]');
+  if (pill) {
+    studioKind = pill.dataset.kind;
+    document.querySelectorAll('#studioFilters [data-kind]').forEach((b) => b.classList.toggle('active', b === pill));
+    loadStudioPage();
+    return;
+  }
+  const card = e.target.closest('.mag-card[data-href]');
+  if (card && !e.target.closest('a')) window.location.href = card.dataset.href;
+});
+document.addEventListener('keydown', (e) => {
+  const card = e.target.closest && e.target.closest('.mag-card[data-href]');
+  if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); window.location.href = card.dataset.href; }
+});
+
 // ─── HASH ROUTING LISTENER ─────────────────────────────
 window.addEventListener('hashchange', () => {
   const route = getRouteFromHash();
@@ -3840,7 +3902,7 @@ window.addEventListener('hashchange', () => {
 document.addEventListener('DOMContentLoaded', () => {
   injectFooters();
   setMastheadDate();
-  loadHomeArchive();
+  loadHomeFeed();
   loadWorkshop();
   const route = getRouteFromHash();
   showPage(route);
