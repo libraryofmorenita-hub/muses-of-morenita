@@ -16,7 +16,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared/tokens.css">
-<link rel="stylesheet" href="shared/greyscale.css">
 <style>
 :root {
   /* Dark section backgrounds */
@@ -92,7 +91,7 @@ body {
 .mag-feed.is-studio { column-count: 3; padding-top: 8px; }
 .mag-card { break-inside: avoid; margin: 0 0 28px; display: block; color: var(--espresso); text-decoration: none; border-top: 1px solid var(--gray-mid); padding-top: 14px; }
 .mag-card[data-href] { cursor: pointer; }
-.mag-card img { display: block; width: 100%; height: auto; margin-bottom: 12px; filter: grayscale(1); transition: filter 400ms ease; background: var(--gray-light); }
+.mag-card img { display: block; width: 100%; height: auto; margin-bottom: 12px; background: var(--gray-light); }
 .mag-card:hover img, .mag-card:focus-within img, .mag-card:active img { filter: none; }
 .mag-kind { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
 .mag-title { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
@@ -2403,7 +2402,7 @@ body { padding-top: 52px; }
   <div class="muse-grid">
 
     <!-- Card 1: Amelia-Viktoria Arabe (founder) -->
-    <div class="muse-card founder linked" onclick="window.location.href='portfolio/'">
+    <div class="muse-card founder linked" onclick="window.location.href='amelia/'">
       <div class="img-ph muse-img">Amelia-Viktoria Arabe</div>
       <div class="muse-body">
         <div class="muse-name">Amelia-Viktoria Arabe</div>
