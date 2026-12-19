@@ -1384,6 +1384,48 @@ body { padding-top: 52px; }
   color: var(--gray-dark);
 }
 
+/* Library of Morenita: bare while the first essays are written. Reachable
+   from the footer, kept out of the nav and out of search until it has
+   something to show. */
+.library-head { max-width: 760px; margin: 0 auto; padding: 120px 32px 40px; }
+.library-title {
+  font-family: var(--font-display); font-weight: 300;
+  font-size: clamp(32px, 5vw, 52px); line-height: 1.12;
+  color: var(--espresso); margin: 0 0 20px;
+}
+.library-lede {
+  font-family: var(--font-body); font-weight: 300; font-size: 16px; line-height: 1.75;
+  color: var(--gray-dark); margin: 0 0 24px; max-width: 62ch;
+}
+.library-soon {
+  font-family: var(--font-body); font-size: 11px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold); margin: 0;
+}
+.library-list { max-width: 760px; margin: 0 auto; padding: 0 32px 24px; }
+.library-row { border-top: 1px solid var(--gray-mid); padding: 24px 0; }
+.library-row-title {
+  font-family: var(--font-display); font-size: 24px; font-weight: 400;
+  color: var(--espresso); margin-bottom: 8px;
+}
+.library-row-note {
+  font-family: var(--font-body); font-weight: 300; font-size: 14px; line-height: 1.7;
+  color: var(--gray-dark); max-width: 62ch; margin-bottom: 10px;
+}
+.library-row-state {
+  font-family: var(--font-body); font-size: 10px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gray-dark); opacity: 0.7;
+}
+.library-foot { max-width: 760px; margin: 0 auto; padding: 16px 32px 120px; }
+.library-foot .btn-outline-light { color: var(--espresso); border-color: var(--gray-mid); }
+.footer-soon-tag {
+  font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold-on-dark); margin-left: 6px; opacity: 0.85;
+}
+@media (max-width: 600px) {
+  .library-head { padding: 90px 20px 32px; }
+  .library-list, .library-foot { padding-left: 20px; padding-right: 20px; }
+}
+
 .about-eyebrow {
   font-family: var(--font-body);
   font-weight: 400;
@@ -2664,6 +2706,34 @@ body { padding-top: 52px; }
 <!-- ═══════════════════════════════════════
      PAGE 04b — MISSION
 ═══════════════════════════════════════ -->
+<div id="page-library" class="page">
+
+  <div class="library-head">
+    <div class="about-eyebrow">Library of Morenita</div>
+    <h1 class="library-title">Essays, and the questions behind them.</h1>
+    <p class="library-lede">The Studio holds the things we build. The Library holds the thinking: essays about the questions the building keeps raising, written to be read by anyone, whether or not they followed the work.</p>
+    <p class="library-soon">Coming soon. The first essays are being written.</p>
+  </div>
+
+  <div class="library-list">
+    <div class="library-row">
+      <div class="library-row-title">Another Evolution</div>
+      <div class="library-row-note">On whether a mind we make could be trusted to lead us, why capability buys better means and never better ends, and what changes when you read the question through a wheel instead of a line.</div>
+      <div class="library-row-state">In draft</div>
+    </div>
+    <div class="library-row">
+      <div class="library-row-title">The first alarm threshold</div>
+      <div class="library-row-note">The governance question does not begin at superintelligence. It begins the first time anyone sets an alarm on someone else&rsquo;s body.</div>
+      <div class="library-row-state">Planned</div>
+    </div>
+  </div>
+
+  <div class="library-foot">
+    <button class="btn-outline-light" onclick="navigate('/studio')">Visit the Studio instead</button>
+  </div>
+
+</div>
+
 <div id="page-mission" class="page">
 
   <div class="manifesto-hero">
@@ -3081,6 +3151,7 @@ body { padding-top: 52px; }
         <a class="footer-link" onclick="navigate('/studio')">Studio</a>
         <a class="footer-link" onclick="navigate('/mission')">Mission</a>
         <a class="footer-link" onclick="navigate('/team')">Team</a>
+        <a class="footer-link footer-soon" onclick="navigate('/library')">Library <span class="footer-soon-tag">soon</span></a>
       </div>
       <div>
         <div class="footer-col-label">Connect</div>
@@ -3118,6 +3189,7 @@ const routes = {
   '/team': 'page-team',
   '/about': 'page-team',
   '/mission': 'page-mission',
+  '/library': 'page-library',
   '/login': 'page-login',
   '/join': 'page-join',
 };
@@ -3168,13 +3240,14 @@ function showPage(route) {
     '/': 'Morenita Technology | Inventions, stories and the people behind them',
     '/studio': 'Studio | Morenita Technology',
     '/mission': 'Mission | Morenita Technology',
+    '/library': 'Library | Morenita Technology',
     '/team': 'Team | Morenita Technology',
     '/muses': 'The Muses | Morenita Technology',
     '/login': 'Sign in | Morenita Technology',
     '/join': 'Join | Morenita Technology'
   };
   document.title = ROUTE_TITLES[route] || ROUTE_TITLES['/'];
-  const HIDDEN_ROUTES = ['/muses', '/login', '/join'];
+  const HIDDEN_ROUTES = ['/muses', '/login', '/join', '/library'];
   let robotsMeta = document.querySelector('meta[name="robots"]');
   if (HIDDEN_ROUTES.includes(route)) {
     if (!robotsMeta) { robotsMeta = document.createElement('meta'); robotsMeta.name = 'robots'; document.head.appendChild(robotsMeta); }
