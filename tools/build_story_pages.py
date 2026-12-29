@@ -179,7 +179,7 @@ def build(rows):
         jsonld = json.dumps({
             "@context": "https://schema.org", "@type": "Article", "headline": r["title"],
             "description": desc, "image": image, "url": url,
-            "author": {"@type": "Person", "name": AUTHOR, "url": BASE + "amelia/"},
+            "author": {"@type": "Person", "@id": BASE + "amelia/#person", "name": AUTHOR, "url": BASE + "amelia/"},
             "publisher": {"@type": "Organization", "name": "Morenita Technology", "url": BASE},
         }).replace("</", "<\\/")
         page = PAGE.format(
