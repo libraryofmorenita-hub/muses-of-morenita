@@ -131,10 +131,11 @@ section.open p + p { margin-top: 10px; color: var(--graphite); }
 
 /* ── Endpapers (paintings) ───────────────────────────── */
 .endpaper {
-  /* the stained glass window in thirds: top, middle, bottom, each shown whole */
-  aspect-ratio: 3962 / 1356;
+  /* the stained glass window in thirds: top, middle, bottom */
+  height: clamp(56px, 9vw, 120px);
   background-size: cover; background-position: center;
   margin: clamp(56px, 9vw, 120px) 0 0;
+  filter: saturate(.9);
 }
 
 /* ── Rolls (sections) ────────────────────────────────── */
