@@ -208,15 +208,12 @@ a { color: inherit; }
 .card h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: .95; margin-bottom: 18px; }
 .card p { max-width: 42ch; }
 .card .small { color: var(--graphite); margin-top: 14px; }
-.card-photo { aspect-ratio: 4 / 5; background: #ddd center 22% / cover no-repeat; }
 .card .links { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 26px; }
 .card .links a:not(.pill) { text-decoration: none; border-bottom: 1px solid var(--pen); }
 .contact-line { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 34px); }
 .contact-line a { text-decoration: none; border-bottom: 1px solid var(--pen); }
-.card.other { align-items: center; }
 @media (max-width: 720px) {
   .card { grid-template-columns: 1fr; }
-  .card-photo { aspect-ratio: 4 / 3; }
 }
 
 footer {
@@ -281,18 +278,6 @@ footer a { text-decoration: none; border-bottom: 1px solid currentColor; }
       <p>Apps and platforms, the mission behind the studio, and the people I build with.</p>
     </div>
     <div class="sheet" id="sheet-sw"></div>
-  </section>
-
-  <section class="card other" id="viktoria">
-    <div class="card-photo" role="img" aria-label="Viktoria Arabe on a runway with her cello" style="background-image:url('../viktoria/media/runway-cello.jpg')"></div>
-    <div>
-      <h2>Viktoria Arabe</h2>
-      <p>The other half of the same person. Under her middle name, Amelia models commercial, print and fit work in Los Angeles, walks runways and plays cello on stage.</p>
-      <div class="links">
-        <a href="../case-study/?id=01dbcebf-d834-4db2-b789-d98fdbc82561&amp;from=cellist">Read her story</a>
-        <a class="pill" href="../viktoria/">See the modeling book</a>
-      </div>
-    </div>
   </section>
 
   <section class="card" id="contact">
