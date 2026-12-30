@@ -143,9 +143,9 @@ a { color: inherit; }
   top: calc(-1 * clamp(44px, 8vw, 108px)); bottom: calc(-1 * clamp(34px, 5vw, 68px));
   background: var(--sketch) center / cover no-repeat;
   mix-blend-mode: multiply;  /* white paper drops away, only the ink sits on the page */
-  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
 }
+/* first band: start just above the circle and signature so both show whole at every width */
+.endpaper.first::before { background-size: 100% auto; background-position: 0 -9.1vw; }
 
 /* ── Rolls (sections) ────────────────────────────────── */
 .roll { padding: clamp(40px, 6vw, 80px) var(--gutter) 0; }
@@ -268,7 +268,7 @@ footer a { text-decoration: none; border-bottom: 1px solid currentColor; }
     </div>
   </section>
 
-  <div class="endpaper" style="--sketch:url('../paintings/language-barrier-1.jpg?v=2')" role="presentation"></div>
+  <div class="endpaper first" style="--sketch:url('../paintings/language-barrier-1.jpg?v=2')" role="presentation"></div>
 
   <section class="roll" id="hardware">
     <div class="roll-head">
